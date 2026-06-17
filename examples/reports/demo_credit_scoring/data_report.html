@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML Profiler Report - data.advanced</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f9fbfc;
+      --text: #1f2933;
+      --muted: #64748b;
+      --line: #d7dee8;
+      --ok: #12805c;
+      --ok-bg: #dff7ec;
+      --warn: #b26a00;
+      --warn-bg: #fff0c2;
+      --fail: #c73636;
+      --fail-bg: #ffe0e0;
+      --accent: #176b87;
+      --accent-soft: #dff3f8;
+      --ink: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff, #f7fbfc);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+    .hero p { max-width: 760px; margin-bottom: 0; color: var(--muted); }
+    .meta-box {
+      min-width: 260px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .meta-box div { display: flex; justify-content: space-between; gap: 16px; margin: 6px 0; }
+    .meta-box span:first-child { color: var(--muted); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .metric-card {
+      min-height: 96px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .metric-label { color: var(--muted); font-size: 13px; }
+    .metric-value { margin-top: 8px; color: var(--ink); font-size: 34px; font-weight: 800; }
+    .metric-ok { border-top: 4px solid var(--ok); }
+    .metric-warn { border-top: 4px solid var(--warn); }
+    .metric-fail, .metric-high { border-top: 4px solid var(--fail); }
+    .metric-neutral { border-top: 4px solid var(--accent); }
+
+    .panel {
+      margin-top: 18px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+    .section-head h2 { margin-bottom: 0; font-size: 22px; letter-spacing: 0; }
+    .section-subtitle { max-width: 620px; color: var(--muted); margin-bottom: 0; }
+
+    .risk-list {
+      margin: 0;
+      padding-left: 22px;
+    }
+    .risk-list li {
+      margin: 10px 0;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .risk-list li:last-child { border-bottom: 0; }
+    .risk-title { margin-left: 8px; font-weight: 700; }
+    .risk-message { display: block; margin-top: 4px; color: var(--muted); }
+
+    .relations-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .relation-card, .check-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-soft);
+    }
+    .relation-top, .check-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+    }
+    .relation-top h3, .check-top h3 { margin-bottom: 6px; font-size: 18px; letter-spacing: 0; }
+    .relation-top p, .message { color: var(--muted); margin-bottom: 10px; }
+    .relation-badges, .check-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: end;
+      min-width: 180px;
+    }
+    .relation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .relation-grid > div, .why-block, .steps-block, .source-checks {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .field-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .columns-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0;
+      color: var(--muted);
+    }
+    .source-checks {
+      display: grid;
+      gap: 6px;
+      margin: 12px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .steps-block ul { margin: 8px 0 0; padding-left: 20px; }
+    .recommendation {
+      margin: 12px 0 0;
+      padding: 12px;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent-soft);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .status-ok { color: var(--ok); background: var(--ok-bg); }
+    .status-warn { color: var(--warn); background: var(--warn-bg); }
+    .status-fail { color: var(--fail); background: var(--fail-bg); }
+    .confidence, .column-pill, .tag-pill { color: var(--accent); background: var(--accent-soft); }
+    .severity-low { color: var(--ok); background: var(--ok-bg); }
+    .severity-medium { color: var(--warn); background: var(--warn-bg); }
+    .severity-high { color: var(--fail); background: var(--fail-bg); }
+
+    .check-group { margin-top: 18px; }
+    .check-group > h3 {
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    .check-card { margin-bottom: 12px; }
+    .check-id {
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-family: Consolas, Menlo, monospace;
+      font-size: 12px;
+    }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    details {
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+    summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+    pre {
+      overflow: auto;
+      max-height: 320px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #111827;
+      color: #e5e7eb;
+      font-size: 12px;
+    }
+    .mini-table {
+      width: 100%;
+      margin: 10px 0;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .mini-table th, .mini-table td {
+      padding: 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .mini-table th { color: var(--muted); font-weight: 700; }
+    .empty { color: var(--muted); margin-bottom: 0; }
+
+    @media (max-width: 860px) {
+      .hero, .relation-grid { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .relation-top, .check-top, .section-head { flex-direction: column; }
+      .relation-badges, .check-badges { justify-content: start; min-width: 0; }
+    }
+    @media (max-width: 520px) {
+      .shell { padding: 16px 12px 32px; }
+      .hero, .panel { padding: 16px; }
+      h1 { font-size: 28px; }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+    </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">ML Profiler Toolkit</div>
+        <h1>Отчет профилирования</h1>
+        <p>
+          Сводка качества данных, поведения модели и диагностических связей между
+          data-проблемами и модельными симптомами.
+        </p>
+      </div>
+      <aside class="meta-box">
+        <div><span>Suite</span><b>data.advanced</b></div>
+        <div><span>Версия</span><b>0.1.0</b></div>
+        <div><span>Создан</span><b>2026-05-24T16:22:45.203903+00:00</b></div>
+      </aside>
+    </header>
+
+    <section class="summary-grid">
+      
+        <article class="metric-card metric-neutral">
+          <div class="metric-label">Всего проверок</div>
+          <div class="metric-value">15</div>
+        </article>
+        
+        <article class="metric-card metric-ok">
+          <div class="metric-label">OK</div>
+          <div class="metric-value">6</div>
+        </article>
+        
+        <article class="metric-card metric-warn">
+          <div class="metric-label">WARN</div>
+          <div class="metric-value">4</div>
+        </article>
+        
+        <article class="metric-card metric-fail">
+          <div class="metric-label">FAIL</div>
+          <div class="metric-value">5</div>
+        </article>
+        
+        <article class="metric-card metric-high">
+          <div class="metric-label">Высокая критичность</div>
+          <div class="metric-value">5</div>
+        </article>
+        
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>Главные риски</h2></div>
+      <ol class="risk-list">
+            <li>
+              <span class="pill status-fail">FAIL</span>
+              <span class="risk-title">Кардинальность категорий</span>
+              <span class="risk-message">Обнаружены категориальные признаки с высокой долей уникальных значений.</span>
+            </li>
+            
+            <li>
+              <span class="pill status-fail">FAIL</span>
+              <span class="risk-title">Дубликаты ключей</span>
+              <span class="risk-message">Обнаружены неуникальные значения ключа.</span>
+            </li>
+            
+            <li>
+              <span class="pill status-fail">FAIL</span>
+              <span class="risk-title">Логическая неконсистентность</span>
+              <span class="risk-message">Обнаружены нарушения логических правил или некорректные правила.</span>
+            </li>
+            
+            <li>
+              <span class="pill status-fail">FAIL</span>
+              <span class="risk-title">Эвристики утечки таргета</span>
+              <span class="risk-message">Обнаружены признаки, похожие на возможную утечку таргета.</span>
+            </li>
+            
+            <li>
+              <span class="pill status-fail">FAIL</span>
+              <span class="risk-title">Выбросы в числовых признаках</span>
+              <span class="risk-message">Обнаружены признаки с заметной долей выбросов.</span>
+            </li>
+            
+            <li>
+              <span class="pill status-warn">WARN</span>
+              <span class="risk-title">Дубликаты строк</span>
+              <span class="risk-message">Обнаружены повторяющиеся строки.</span>
+            </li>
+            
+            <li>
+              <span class="pill status-warn">WARN</span>
+              <span class="risk-title">Неоднородность форматов</span>
+              <span class="risk-message">Обнаружены строковые значения, требующие нормализации.</span>
+            </li>
+            
+            <li>
+              <span class="pill status-warn">WARN</span>
+              <span class="risk-title">Пропущенные значения</span>
+              <span class="risk-message">Обнаружены колонки с заметной долей пропусков.</span>
+            </li>
+            </ol>
+    </section>
+
+    
+    
+    <section class="panel">
+      <div class="section-head"><h2>Результаты checks</h2><p class="section-subtitle">По умолчанию показаны WARN/FAIL. OK можно включить параметром include_ok=True.</p></div>
+      <div class="check-groups"><section class="check-group"><h3>Данные</h3>
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">data.basic.categorical_cardinality</div>
+          <h3>Кардинальность категорий</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-fail">FAIL</span>
+          <span class="pill severity-high">severity: высокая</span>
+        </div>
+      </div>
+      <p class="message">Обнаружены категориальные признаки с высокой долей уникальных значений.</p>
+      <p class="recommendation">Проверьте, не являются ли эти признаки идентификаторами или слишком разреженными категориями.</p>
+      <div class="tags"><span class="pill tag-pill">data</span><span class="pill tag-pill">basic</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>unique_count_by_col.region</td><td>4</td></tr><tr><td>unique_count_by_col.segment</td><td>9</td></tr><tr><td>unique_count_by_col.client_code</td><td>1800</td></tr><tr><td>unique_ratio_by_col.region</td><td>0.0021368</td></tr><tr><td>unique_ratio_by_col.segment</td><td>0.0048077</td></tr><tr><td>unique_ratio_by_col.client_code</td><td>0.96154</td></tr><tr><td>non_missing_count_by_col.region</td><td>1872</td></tr><tr><td>non_missing_count_by_col.segment</td><td>1872</td></tr><tr><td>non_missing_count_by_col.client_code</td><td>1872</td></tr><tr><td>suspicious_cols_count</td><td>1</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;top_values_by_col&quot;: {
+    &quot;region&quot;: [
+      {
+        &quot;value&quot;: &quot;north&quot;,
+        &quot;share&quot;: 0.3194444444444444,
+        &quot;count&quot;: 598
+      },
+      {
+        &quot;value&quot;: &quot;east&quot;,
+        &quot;share&quot;: 0.28899572649572647,
+        &quot;count&quot;: 541
+      },
+      {
+        &quot;value&quot;: &quot;south&quot;,
+        &quot;share&quot;: 0.25587606837606836,
+        &quot;count&quot;: 479
+      },
+      {
+        &quot;value&quot;: &quot;west&quot;,
+        &quot;share&quot;: 0.13568376068376067,
+        &quot;count&quot;: 254
+      }
+    ],
+    &quot;segment&quot;: [
+      {
+        &quot;value&quot;: &quot;standard&quot;,
+        &quot;share&quot;: 0.45085470085470086,
+        &quot;count&quot;: 844
+      },
+      {
+        &quot;value&quot;: &quot;silver&quot;,
+        &quot;share&quot;: 0.19925213675213677,
+        &quot;count&quot;: 373
+      },
+      {
+        &quot;value&quot;: &quot;gold&quot;,
+        &quot;share&quot;: 0.12126068376068376,
+        &quot;count&quot;: 227
+      },
+      {
+        &quot;value&quot;: &quot;vip&quot;,
+        &quot;share&quot;: 0.04807692307692308,
+        &quot;count&quot;: 90
+      },
+      {
+        &quot;value&quot;: &quot; VIP&quot;,
+        &quot;share&quot;: 0.041666666666666664,
+        &quot;count&quot;: 78
+      },
+      {
+        &quot;value&quot;: &quot; gold &quot;,
+        &quot;share&quot;: 0.03685897435897436,
+        &quot;count&quot;: 69
+      },
+      {
+        &quot;value&quot;: &quot;vip &quot;,
+        &quot;share&quot;: 0.03579059829059829,
+        &quot;count&quot;: 67
+      },
+      {
+        &quot;value&quot;: &quot;STANDARD &quot;,
+        &quot;share&quot;: 0.035256410256410256,
+        &quot;count&quot;: 66
+      },
+      {
+        &quot;value&quot;: &quot;Gold&quot;,
+        &quot;share&quot;: 0.030982905982905984,
+        &quot;count&quot;: 58
+      }
+    ],
+    &quot;client_code&quot;: [
+      {
+        &quot;value&quot;: &quot;C01446&quot;,
+        &quot;share&quot;: 0.0010683760683760685,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;C00697&quot;,
+        &quot;share&quot;: 0.0010683760683760685,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;C01635&quot;,
+        &quot;share&quot;: 0.0010683760683760685,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;C00270&quot;,
+        &quot;share&quot;: 0.0010683760683760685,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;C01684&quot;,
+        &quot;share&quot;: 0.0010683760683760685,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;C00755&quot;,
+        &quot;share&quot;: 0.0010683760683760685,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;C00246&quot;,
+        &quot;share&quot;: 0.0010683760683760685,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;C00017&quot;,
+        &quot;share&quot;: 0.0010683760683760685,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;C00572&quot;,
+        &quot;share&quot;: 0.0010683760683760685,
+        &quot;count&quot;: 2
+      },
+      {
+        &quot;value&quot;: &quot;C00610&quot;,
+        &quot;share&quot;: 0.0010683760683760685,
+        &quot;count&quot;: 2
+      }
+    ]
+  },
+  &quot;suspicious_cols&quot;: [
+    &quot;client_code&quot;
+  ]
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">data.basic.duplicate_keys</div>
+          <h3>Дубликаты ключей</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-fail">FAIL</span>
+          <span class="pill severity-high">severity: высокая</span>
+        </div>
+      </div>
+      <p class="message">Обнаружены неуникальные значения ключа.</p>
+      <p class="recommendation">Проверьте ключевые колонки и исключите пересечения объектов между выборками.</p>
+      <div class="tags"><span class="pill tag-pill">data</span><span class="pill tag-pill">basic</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>duplicate_key_rows_count</td><td>144</td></tr><tr><td>duplicate_key_rows_share</td><td>0.076923</td></tr><tr><td>duplicated_keys_count</td><td>72</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;key_columns&quot;: [
+    &quot;client_code&quot;
+  ],
+  &quot;top_duplicated_keys&quot;: [
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00017&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00019&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00057&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00060&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00063&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00089&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00096&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00120&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00199&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00206&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00209&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00246&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00270&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00279&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00280&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00288&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00301&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00335&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00375&quot;
+      },
+      &quot;count&quot;: 2
+    },
+    {
+      &quot;key&quot;: {
+        &quot;client_code&quot;: &quot;C00388&quot;
+      },
+      &quot;count&quot;: 2
+    }
+  ]
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">data.basic.logical_inconsistency</div>
+          <h3>Логическая неконсистентность</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-fail">FAIL</span>
+          <span class="pill severity-high">severity: высокая</span>
+        </div>
+      </div>
+      <p class="message">Обнаружены нарушения логических правил или некорректные правила.</p>
+      <p class="recommendation">Проверьте строки-нарушители и уточните доменные ограничения.</p>
+      <div class="tags"><span class="pill tag-pill">data</span><span class="pill tag-pill">basic</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>violations_count</td><td>68</td></tr><tr><td>violations_share</td><td>0.018162</td></tr><tr><td>violations_by_rule.age_18_90</td><td>65</td></tr><tr><td>violations_by_rule.debt_ratio_range</td><td>3</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;rules&quot;: [
+    {
+      &quot;column&quot;: &quot;age&quot;,
+      &quot;kind&quot;: &quot;range&quot;,
+      &quot;min_value&quot;: 18.0,
+      &quot;max_value&quot;: 90.0,
+      &quot;allowed_values&quot;: null,
+      &quot;allow_nulls&quot;: true,
+      &quot;name&quot;: &quot;age_18_90&quot;
+    },
+    {
+      &quot;column&quot;: &quot;debt_ratio&quot;,
+      &quot;kind&quot;: &quot;range&quot;,
+      &quot;min_value&quot;: 0.0,
+      &quot;max_value&quot;: 1.2,
+      &quot;allowed_values&quot;: null,
+      &quot;allow_nulls&quot;: true,
+      &quot;name&quot;: &quot;debt_ratio_range&quot;
+    }
+  ],
+  &quot;missing_rules&quot;: [],
+  &quot;example_violations&quot;: [
+    {
+      &quot;index&quot;: 11,
+      &quot;rule&quot;: &quot;age_18_90&quot;,
+      &quot;column&quot;: &quot;age&quot;,
+      &quot;value&quot;: 12.0
+    },
+    {
+      &quot;index&quot;: 16,
+      &quot;rule&quot;: &quot;age_18_90&quot;,
+      &quot;column&quot;: &quot;age&quot;,
+      &quot;value&quot;: 12.0
+    },
+    {
+      &quot;index&quot;: 163,
+      &quot;rule&quot;: &quot;age_18_90&quot;,
+      &quot;column&quot;: &quot;age&quot;,
+      &quot;value&quot;: 12.0
+    },
+    {
+      &quot;index&quot;: 244,
+      &quot;rule&quot;: &quot;age_18_90&quot;,
+      &quot;column&quot;: &quot;age&quot;,
+      &quot;value&quot;: 10.685775837451885
+    },
+    {
+      &quot;index&quot;: 258,
+      &quot;rule&quot;: &quot;age_18_90&quot;,
+      &quot;column&quot;: &quot;age&quot;,
+      &quot;value&quot;: 15.115897527651505
+    },
+    {
+      &quot;index&quot;: 267,
+      &quot;rule&quot;: &quot;age_18_90&quot;,
+      &quot;column&quot;: &quot;age&quot;,
+      &quot;value&quot;: 118.0
+    },
+    {
+      &quot;index&quot;: 317,
+      &quot;rule&quot;: &quot;age_18_90&quot;,
+      &quot;column&quot;: &quot;age&quot;,
+      &quot;value&quot;: 9.104066272235706
+    },
+    {
+      &quot;index&quot;: 324,
+      &quot;rule&quot;: &quot;age_18_90&quot;,
+      &quot;column&quot;: &quot;age&quot;,
+      &quot;value&quot;: 15.77186149774441
+    },
+    {
+      &quot;index&quot;: 345,
+      &quot;rule&quot;: &quot;age_18_90&quot;,
+      &quot;column&quot;: &quot;age&quot;,
+      &quot;value&quot;: 12.0
+    },
+    {
+      &quot;index&quot;: 365,
+      &quot;rule&quot;: &quot;age_18_90&quot;,
+      &quot;column&quot;: &quot;age&quot;,
+      &quot;value&quot;: 118.0
+    }
+  ]
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">data.derived.leakage_heuristics</div>
+          <h3>Эвристики утечки таргета</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-fail">FAIL</span>
+          <span class="pill severity-high">severity: высокая</span>
+        </div>
+      </div>
+      <p class="message">Обнаружены признаки, похожие на возможную утечку таргета.</p>
+      <p class="recommendation">Проверьте подозрительные признаки, особенно служебные поля, идентификаторы и признаки, появляющиеся после события.</p>
+      <div class="tags"><span class="pill tag-pill">data</span><span class="pill tag-pill">derived</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>suspicious_by_name_count</td><td>0</td></tr><tr><td>suspicious_by_signal_count</td><td>1</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;suspicious_by_name&quot;: [],
+  &quot;suspicious_by_signal&quot;: [
+    {
+      &quot;feature&quot;: &quot;client_code&quot;,
+      &quot;reason&quot;: &quot;high_category_target_purity&quot;,
+      &quot;score&quot;: 1.0
+    }
+  ]
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">data.derived.outliers_univariate</div>
+          <h3>Выбросы в числовых признаках</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-fail">FAIL</span>
+          <span class="pill severity-high">severity: высокая</span>
+        </div>
+      </div>
+      <p class="message">Обнаружены признаки с заметной долей выбросов.</p>
+      <p class="recommendation">Проверьте природу выбросов и решите, являются ли они ошибками данных или редкими реальными наблюдениями.</p>
+      <div class="tags"><span class="pill tag-pill">data</span><span class="pill tag-pill">derived</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>outlier_share_by_col.income_signal</td><td>0.056704</td></tr><tr><td>outlier_share_by_col.income_signal_copy</td><td>0.0090812</td></tr><tr><td>outlier_share_by_col.credit_index</td><td>0.0074786</td></tr><tr><td>outlier_share_by_col.debt_ratio</td><td>0.0069444</td></tr><tr><td>outlier_share_by_col.age</td><td>0.030983</td></tr><tr><td>cols_over_warn</td><td>2</td></tr><tr><td>cols_over_fail</td><td>1</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;top_outlier_cols&quot;: [
+    {
+      &quot;name&quot;: &quot;income_signal&quot;,
+      &quot;outlier_share&quot;: 0.05670407560543414,
+      &quot;method&quot;: &quot;iqr&quot;
+    },
+    {
+      &quot;name&quot;: &quot;age&quot;,
+      &quot;outlier_share&quot;: 0.030982905982905984,
+      &quot;method&quot;: &quot;iqr&quot;
+    },
+    {
+      &quot;name&quot;: &quot;income_signal_copy&quot;,
+      &quot;outlier_share&quot;: 0.009081196581196582,
+      &quot;method&quot;: &quot;iqr&quot;
+    },
+    {
+      &quot;name&quot;: &quot;credit_index&quot;,
+      &quot;outlier_share&quot;: 0.007478632478632479,
+      &quot;method&quot;: &quot;iqr&quot;
+    },
+    {
+      &quot;name&quot;: &quot;debt_ratio&quot;,
+      &quot;outlier_share&quot;: 0.006944444444444444,
+      &quot;method&quot;: &quot;iqr&quot;
+    }
+  ],
+  &quot;thresholds_used&quot;: {
+    &quot;income_signal&quot;: {
+      &quot;lower&quot;: -4.071876891291574,
+      &quot;upper&quot;: 4.170033686526376
+    },
+    &quot;income_signal_copy&quot;: {
+      &quot;lower&quot;: -3.9368334354385466,
+      &quot;upper&quot;: 3.8127063464256064
+    },
+    &quot;credit_index&quot;: {
+      &quot;lower&quot;: -3.905633328304243,
+      &quot;upper&quot;: 3.838361961409059
+    },
+    &quot;debt_ratio&quot;: {
+      &quot;lower&quot;: 0.05891779910635997,
+      &quot;upper&quot;: 1.0668172928708461
+    },
+    &quot;age&quot;: {
+      &quot;lower&quot;: 12.93194353859582,
+      &quot;upper&quot;: 75.44392322207378
+    }
+  },
+  &quot;method&quot;: &quot;iqr&quot;,
+  &quot;skipped_binary_cols&quot;: []
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">data.basic.duplicate_rows</div>
+          <h3>Дубликаты строк</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-warn">WARN</span>
+          <span class="pill severity-medium">severity: средняя</span>
+        </div>
+      </div>
+      <p class="message">Обнаружены повторяющиеся строки.</p>
+      <p class="recommendation">Проверьте источник дублей и удалите лишние повторы до обучения модели.</p>
+      <div class="tags"><span class="pill tag-pill">data</span><span class="pill tag-pill">basic</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>duplicate_rows_count</td><td>38</td></tr><tr><td>duplicate_rows_share</td><td>0.020299</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;subset&quot;: null,
+  &quot;example_duplicate_indices&quot;: [
+    151,
+    330,
+    334,
+    350,
+    471,
+    491,
+    496,
+    522,
+    608,
+    691,
+    751,
+    825,
+    853,
+    866,
+    877,
+    888,
+    915,
+    952,
+    1038,
+    1057
+  ],
+  &quot;keep&quot;: &quot;first&quot;
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">data.basic.format_inconsistency</div>
+          <h3>Неоднородность форматов</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-warn">WARN</span>
+          <span class="pill severity-medium">severity: средняя</span>
+        </div>
+      </div>
+      <p class="message">Обнаружены строковые значения, требующие нормализации.</p>
+      <p class="recommendation">Нормализуйте регистр, пробелы и варианты написания категориальных значений.</p>
+      <div class="tags"><span class="pill tag-pill">data</span><span class="pill tag-pill">basic</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>dirty_share_by_col.region</td><td>0</td></tr><tr><td>dirty_share_by_col.segment</td><td>0.14957</td></tr><tr><td>dirty_share_by_col.client_code</td><td>0</td></tr><tr><td>patterns_count_by_col.region</td><td>0</td></tr><tr><td>patterns_count_by_col.segment</td><td>3</td></tr><tr><td>patterns_count_by_col.client_code</td><td>0</td></tr><tr><td>columns_flagged_count</td><td>1</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;top_inconsistent_cols&quot;: [
+    {
+      &quot;name&quot;: &quot;segment&quot;,
+      &quot;dirty_share&quot;: 0.14957264957264957,
+      &quot;patterns_count&quot;: 3
+    }
+  ],
+  &quot;normalization_examples_by_col&quot;: {
+    &quot;segment&quot;: [
+      {
+        &quot;raw&quot;: &quot; VIP&quot;,
+        &quot;normalized&quot;: &quot;VIP&quot;
+      },
+      {
+        &quot;raw&quot;: &quot;STANDARD &quot;,
+        &quot;normalized&quot;: &quot;STANDARD&quot;
+      },
+      {
+        &quot;raw&quot;: &quot; gold &quot;,
+        &quot;normalized&quot;: &quot;gold&quot;
+      },
+      {
+        &quot;raw&quot;: &quot;vip &quot;,
+        &quot;normalized&quot;: &quot;vip&quot;
+      }
+    ]
+  },
+  &quot;columns_checked&quot;: [
+    &quot;region&quot;,
+    &quot;segment&quot;,
+    &quot;client_code&quot;
+  ]
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">data.basic.missing_values</div>
+          <h3>Пропущенные значения</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-warn">WARN</span>
+          <span class="pill severity-medium">severity: средняя</span>
+        </div>
+      </div>
+      <p class="message">Обнаружены колонки с заметной долей пропусков.</p>
+      <p class="recommendation">Проверьте причины пропусков и выберите стратегию обработки до обучения модели.</p>
+      <div class="tags"><span class="pill tag-pill">data</span><span class="pill tag-pill">basic</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>missing_share_overall</td><td>0.011952</td></tr><tr><td>missing_share_by_col.income_signal</td><td>0.09562</td></tr><tr><td>missing_share_by_col.income_signal_copy</td><td>0</td></tr><tr><td>missing_share_by_col.credit_index</td><td>0</td></tr><tr><td>missing_share_by_col.debt_ratio</td><td>0</td></tr><tr><td>missing_share_by_col.age</td><td>0</td></tr><tr><td>missing_share_by_col.region</td><td>0</td></tr><tr><td>missing_share_by_col.segment</td><td>0</td></tr><tr><td>missing_share_by_col.client_code</td><td>0</td></tr><tr><td>cols_over_warn</td><td>1</td></tr><tr><td>cols_over_fail</td><td>0</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;top_missing_cols&quot;: [
+    {
+      &quot;name&quot;: &quot;income_signal&quot;,
+      &quot;missing_share&quot;: 0.09561965811965811,
+      &quot;missing_count&quot;: 179
+    }
+  ],
+  &quot;sentinels_used&quot;: [
+    &quot;-&quot;,
+    &quot;n/a&quot;,
+    &quot;na&quot;,
+    &quot;none&quot;,
+    &quot;null&quot;
+  ],
+  &quot;treat_empty_as_missing&quot;: true
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">data.derived.target_imbalance</div>
+          <h3>Дисбаланс целевой переменной</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-warn">WARN</span>
+          <span class="pill severity-medium">severity: средняя</span>
+        </div>
+      </div>
+      <p class="message">Обнаружен дисбаланс классов целевой переменной.</p>
+      <p class="recommendation">Используйте стратифицированные разбиения и метрики, устойчивые к дисбалансу.</p>
+      <div class="tags"><span class="pill tag-pill">data</span><span class="pill tag-pill">derived</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>task_resolved</td><td>classification</td></tr><tr><td>classes_count</td><td>2</td></tr><tr><td>min_class_share</td><td>0.081197</td></tr><tr><td>max_min_ratio</td><td>11.316</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;class_distribution&quot;: [
+    {
+      &quot;class&quot;: 0,
+      &quot;count&quot;: 1720,
+      &quot;share&quot;: 0.9188034188034188
+    },
+    {
+      &quot;class&quot;: 1,
+      &quot;count&quot;: 152,
+      &quot;share&quot;: 0.0811965811965812
+    }
+  ]
+}</pre>
+        </details>
+        
+    </article>
+    </section></div>
+    </section>
+    
+    
+    <section class="panel metadata-panel">
+      <div class="section-head"><h2>Метаданные</h2></div>
+      <pre>{
+  &quot;suite_type&quot;: &quot;data&quot;,
+  &quot;config&quot;: {
+    &quot;enable_heavy_checks&quot;: true,
+    &quot;max_rows&quot;: null,
+    &quot;sample_size&quot;: null,
+    &quot;random_state&quot;: 42,
+    &quot;include_checks&quot;: null,
+    &quot;exclude_checks&quot;: null,
+    &quot;key_columns&quot;: [
+      &quot;client_code&quot;
+    ],
+    &quot;rules&quot;: [
+      {
+        &quot;column&quot;: &quot;age&quot;,
+        &quot;kind&quot;: &quot;range&quot;,
+        &quot;min_value&quot;: 18.0,
+        &quot;max_value&quot;: 90.0,
+        &quot;allowed_values&quot;: null,
+        &quot;allow_nulls&quot;: true,
+        &quot;name&quot;: &quot;age_18_90&quot;
+      },
+      {
+        &quot;column&quot;: &quot;debt_ratio&quot;,
+        &quot;kind&quot;: &quot;range&quot;,
+        &quot;min_value&quot;: 0.0,
+        &quot;max_value&quot;: 1.2,
+        &quot;allowed_values&quot;: null,
+        &quot;allow_nulls&quot;: true,
+        &quot;name&quot;: &quot;debt_ratio_range&quot;
+      }
+    ],
+    &quot;include_vif&quot;: true,
+    &quot;require_target_checks&quot;: true,
+    &quot;corr_warn&quot;: 0.75,
+    &quot;corr_fail&quot;: 0.9,
+    &quot;outliers_warn_share&quot;: 0.015,
+    &quot;outliers_fail_share&quot;: 0.04
+  }
+}</pre>
+    </section>
+    
+  </main>
+</body>
+</html>

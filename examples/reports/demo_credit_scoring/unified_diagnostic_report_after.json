@@ -1,0 +1,3624 @@
+{
+  "schema_version": "0.1.0",
+  "suite_name": "unified.diagnostic",
+  "suite_version": "0.1.0",
+  "created_at": "2026-05-24T16:22:47.905442+00:00",
+  "results": [
+    {
+      "check_id": "data.basic.schema_overview",
+      "check_name": "Обзор схемы данных",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "n_rows": 1733,
+        "n_cols": 8,
+        "dtypes_count": {
+          "float64": 5,
+          "str": 1,
+          "string": 1,
+          "int64": 1
+        }
+      },
+      "evidence": {
+        "columns": [
+          "income_signal",
+          "income_signal_copy",
+          "credit_index",
+          "debt_ratio",
+          "age",
+          "region",
+          "segment",
+          "income_signal_missing"
+        ],
+        "dtypes_by_col": {
+          "income_signal": "float64",
+          "income_signal_copy": "float64",
+          "credit_index": "float64",
+          "debt_ratio": "float64",
+          "age": "float64",
+          "region": "str",
+          "segment": "string",
+          "income_signal_missing": "int64"
+        },
+        "columns_truncated": false
+      },
+      "message": "Схема данных успешно собрана.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.missing_values",
+      "check_name": "Пропущенные значения",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "missing_share_overall": 0.0,
+        "missing_share_by_col": {
+          "income_signal": 0.0,
+          "income_signal_copy": 0.0,
+          "credit_index": 0.0,
+          "debt_ratio": 0.0,
+          "age": 0.0,
+          "region": 0.0,
+          "segment": 0.0,
+          "income_signal_missing": 0.0
+        },
+        "cols_over_warn": 0,
+        "cols_over_fail": 0
+      },
+      "evidence": {
+        "top_missing_cols": [],
+        "sentinels_used": [
+          "-",
+          "n/a",
+          "na",
+          "none",
+          "null"
+        ],
+        "treat_empty_as_missing": true
+      },
+      "message": "Критичных пропусков не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.duplicate_rows",
+      "check_name": "Дубликаты строк",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "duplicate_rows_count": 0,
+        "duplicate_rows_share": 0.0
+      },
+      "evidence": {
+        "subset": null,
+        "example_duplicate_indices": [],
+        "keep": "first"
+      },
+      "message": "Значимых дубликатов строк не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.type_consistency",
+      "check_name": "Согласованность типов",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "schema_mismatches_count": 0,
+        "coercion_fail_share_by_col": {},
+        "columns_with_issues_count": 0
+      },
+      "evidence": {
+        "columns_with_issues": [],
+        "examples_bad_values_by_col": {},
+        "schema_mismatches": {},
+        "expected_schema": null
+      },
+      "message": "Проблем согласованности типов не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.format_inconsistency",
+      "check_name": "Неоднородность форматов",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "dirty_share_by_col": {
+          "region": 0.0,
+          "segment": 0.0
+        },
+        "patterns_count_by_col": {
+          "region": 0,
+          "segment": 0
+        },
+        "columns_flagged_count": 0
+      },
+      "evidence": {
+        "top_inconsistent_cols": [],
+        "normalization_examples_by_col": {},
+        "columns_checked": [
+          "region",
+          "segment"
+        ]
+      },
+      "message": "Заметной неоднородности строковых форматов не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.categorical_cardinality",
+      "check_name": "Кардинальность категорий",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "unique_count_by_col": {
+          "region": 4,
+          "segment": 4
+        },
+        "unique_ratio_by_col": {
+          "region": 0.002308136180034622,
+          "segment": 0.002308136180034622
+        },
+        "non_missing_count_by_col": {
+          "region": 1733,
+          "segment": 1733
+        },
+        "suspicious_cols_count": 0
+      },
+      "evidence": {
+        "top_values_by_col": {
+          "region": [
+            {
+              "value": "north",
+              "share": 0.3577611079053664,
+              "count": 620
+            },
+            {
+              "value": "south",
+              "share": 0.27293710328909404,
+              "count": 473
+            },
+            {
+              "value": "east",
+              "share": 0.2204270051933064,
+              "count": 382
+            },
+            {
+              "value": "west",
+              "share": 0.1488747836122331,
+              "count": 258
+            }
+          ],
+          "segment": [
+            {
+              "value": "standard",
+              "share": 0.4852856318522793,
+              "count": 841
+            },
+            {
+              "value": "silver",
+              "share": 0.20369301788805538,
+              "count": 353
+            },
+            {
+              "value": "gold",
+              "share": 0.189267166762839,
+              "count": 328
+            },
+            {
+              "value": "vip",
+              "share": 0.12175418349682632,
+              "count": 211
+            }
+          ]
+        },
+        "suspicious_cols": []
+      },
+      "message": "Подозрительно высокой кардинальности категорий не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.descriptive_stats_sanity",
+      "check_name": "Базовая числовая статистика",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "zero_variance_cols_count": 0,
+        "zero_variance_cols_share": 0.0,
+        "numeric_cols_count": 6
+      },
+      "evidence": {
+        "stats_by_col": {
+          "income_signal": {
+            "min": -3.0401962249797814,
+            "max": 2.3169994603260284,
+            "mean": -0.1676405465400334,
+            "std": 1.353093898633784,
+            "q05": -2.9039636069866592,
+            "q50": -0.15140504900846014,
+            "q95": 2.2383692997520583
+          },
+          "income_signal_copy": {
+            "min": -4.927634926976067,
+            "max": 5.118887362544507,
+            "mean": -0.06926907007118967,
+            "std": 1.4196486543500484,
+            "q05": -2.4358864190301537,
+            "q50": -0.0647080789877165,
+            "q95": 2.1717833263326445
+          },
+          "credit_index": {
+            "min": -6.96519898584016,
+            "max": 4.9492806459543655,
+            "mean": 0.0037131911961023087,
+            "std": 1.4093497941409225,
+            "q05": -2.22930840532059,
+            "q50": -0.048200904011268586,
+            "q95": 2.3191036113899477
+          },
+          "debt_ratio": {
+            "min": 0.03705137562636196,
+            "max": 1.1410067634383054,
+            "mean": 0.56044447038565,
+            "std": 0.18443523765982175,
+            "q05": 0.24684457444525335,
+            "q50": 0.5615975689668146,
+            "q95": 0.8508330913478506
+          },
+          "age": {
+            "min": 26.474522365668072,
+            "max": 63.21543808611124,
+            "mean": 44.17433328157174,
+            "std": 10.112166036920792,
+            "q05": 26.48777809112791,
+            "q50": 43.932827766980296,
+            "q95": 62.89944222352666
+          },
+          "income_signal_missing": {
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.09694171956145413,
+            "std": 0.29587839152246737,
+            "q05": 0.0,
+            "q50": 0.0,
+            "q95": 1.0
+          }
+        },
+        "zero_variance_cols": [],
+        "numeric_columns_truncated": false
+      },
+      "message": "Базовая числовая статистика собрана.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.logical_inconsistency",
+      "check_name": "Логическая неконсистентность",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "violations_count": 0,
+        "violations_share": 0.0,
+        "violations_by_rule": {
+          "age_18_90": 0,
+          "debt_ratio_range": 0
+        }
+      },
+      "evidence": {
+        "rules": [
+          {
+            "column": "age",
+            "kind": "range",
+            "min_value": 18.0,
+            "max_value": 90.0,
+            "allowed_values": null,
+            "allow_nulls": true,
+            "name": "age_18_90"
+          },
+          {
+            "column": "debt_ratio",
+            "kind": "range",
+            "min_value": 0.0,
+            "max_value": 1.2,
+            "allowed_values": null,
+            "allow_nulls": true,
+            "name": "debt_ratio_range"
+          }
+        ],
+        "missing_rules": [],
+        "example_violations": []
+      },
+      "message": "Нарушений логических правил не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.derived.outliers_univariate",
+      "check_name": "Выбросы в числовых признаках",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "outlier_share_by_col": {
+          "income_signal": 0.0,
+          "income_signal_copy": 0.009232544720138488,
+          "credit_index": 0.0075014425851125215,
+          "debt_ratio": 0.005770340450086555,
+          "age": 0.0,
+          "income_signal_missing": 0.0
+        },
+        "cols_over_warn": 0,
+        "cols_over_fail": 0
+      },
+      "evidence": {
+        "top_outlier_cols": [
+          {
+            "name": "income_signal_copy",
+            "outlier_share": 0.009232544720138488,
+            "method": "iqr"
+          },
+          {
+            "name": "credit_index",
+            "outlier_share": 0.0075014425851125215,
+            "method": "iqr"
+          },
+          {
+            "name": "debt_ratio",
+            "outlier_share": 0.005770340450086555,
+            "method": "iqr"
+          }
+        ],
+        "thresholds_used": {
+          "income_signal": {
+            "lower": -3.6532765476730997,
+            "upper": 3.4212402821186148
+          },
+          "income_signal_copy": {
+            "lower": -3.9030289082127254,
+            "upper": 3.7802384616493594
+          },
+          "credit_index": {
+            "lower": -3.8658240413244513,
+            "upper": 3.8305174424430755
+          },
+          "debt_ratio": {
+            "lower": 0.06222265111576436,
+            "upper": 1.064163192489638
+          },
+          "age": {
+            "lower": 14.345386539670322,
+            "upper": 73.94426710135522
+          }
+        },
+        "method": "iqr",
+        "skipped_binary_cols": [
+          "income_signal_missing"
+        ]
+      },
+      "message": "Значимых выбросов не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "data.derived.correlation_pairs",
+      "check_name": "Корреляции между признаками",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "strong_pairs_count_warn": 1,
+        "strong_pairs_count_fail": 0,
+        "max_abs_corr": 0.830063314494498
+      },
+      "evidence": {
+        "top_pairs": [
+          {
+            "col_a": "income_signal",
+            "col_b": "income_signal_copy",
+            "corr": 0.830063314494498
+          }
+        ],
+        "method": "pearson"
+      },
+      "message": "Обнаружены сильно коррелирующие числовые признаки.",
+      "recommendation": "Проверьте мультиколлинеарность и необходимость одновременного использования найденных признаков.",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "data.derived.missingness_patterns",
+      "check_name": "Паттерны пропусков",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "strong_missing_pairs_warn": 0,
+        "strong_missing_pairs_fail": 0,
+        "max_abs_missing_corr": 0.0
+      },
+      "evidence": {
+        "top_missing_pairs": []
+      },
+      "message": "Недостаточно колонок с пропусками для анализа паттернов.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "data.derived.multicollinearity_vif",
+      "check_name": "Мультиколлинеарность (VIF)",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "cols_over_warn": 0,
+        "cols_over_fail": 0,
+        "max_vif": 3.770431530443098
+      },
+      "evidence": {
+        "top_vif": [
+          {
+            "name": "income_signal_copy",
+            "vif": 3.770431530443098
+          },
+          {
+            "name": "income_signal",
+            "vif": 3.2652909220212476
+          },
+          {
+            "name": "credit_index",
+            "vif": 1.4450337521572738
+          },
+          {
+            "name": "income_signal_missing",
+            "vif": 1.0257038728879584
+          },
+          {
+            "name": "age",
+            "vif": 1.0136792529879848
+          },
+          {
+            "name": "debt_ratio",
+            "vif": 1.0082313746786389
+          }
+        ]
+      },
+      "message": "Критичной мультиколлинеарности по VIF не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "data.derived.target_imbalance",
+      "check_name": "Дисбаланс целевой переменной",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "task_resolved": "classification",
+        "classes_count": 2,
+        "min_class_share": 0.08193883439122908,
+        "max_min_ratio": 11.204225352112676
+      },
+      "evidence": {
+        "class_distribution": [
+          {
+            "class": 0,
+            "count": 1591,
+            "share": 0.9180611656087709
+          },
+          {
+            "class": 1,
+            "count": 142,
+            "share": 0.08193883439122908
+          }
+        ]
+      },
+      "message": "Обнаружен дисбаланс классов целевой переменной.",
+      "recommendation": "Используйте стратифицированные разбиения и метрики, устойчивые к дисбалансу.",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "data.derived.leakage_heuristics",
+      "check_name": "Эвристики утечки таргета",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "suspicious_by_name_count": 0,
+        "suspicious_by_signal_count": 0
+      },
+      "evidence": {
+        "suspicious_by_name": [],
+        "suspicious_by_signal": []
+      },
+      "message": "Признаков возможной утечки таргета не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "model.quality.basic_metrics",
+      "check_name": "Базовые метрики модели",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "metrics_test": {
+          "accuracy": 0.899505766062603,
+          "precision": 0.9164297480492435,
+          "recall": 0.899505766062603,
+          "f1": 0.9066565472073598,
+          "roc_auc": 0.8892639138240575,
+          "log_loss": 0.4519206975107013
+        },
+        "n_test": 607,
+        "task_resolved": "classification",
+        "key_metric": "f1",
+        "key_metric_value": 0.9066565472073598
+      },
+      "evidence": {
+        "notes": []
+      },
+      "message": "Метрики модели рассчитаны, критичных проблем не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.train_vs_test_gap",
+      "check_name": "Разрыв качества train/test",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "metric_train": 0.9071314210521815,
+        "metric_test": 0.9066565472073598,
+        "gap": 0.00047487384482169936,
+        "n_train": 1126,
+        "n_test": 607
+      },
+      "evidence": {
+        "metric_name": "f1",
+        "direction": "higher_is_better",
+        "task_resolved": "classification",
+        "notes": []
+      },
+      "message": "Существенного разрыва между train и test не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.baseline_comparison",
+      "check_name": "Сравнение с baseline",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "metric_model": 0.9066565472073598,
+        "metric_baseline": 0.8782106806614697,
+        "improvement": 0.028445866545890097,
+        "metric_name": "f1"
+      },
+      "evidence": {
+        "baseline_strategy": "most_frequent",
+        "task_resolved": "classification",
+        "direction": "higher_is_better",
+        "notes": []
+      },
+      "message": "Модель слабо превосходит простой baseline или не превосходит его.",
+      "recommendation": "Проверьте информативность признаков, постановку задачи и baseline. Если data-checks не находят явной причины, попробуйте другой класс модели, feature engineering и подбор гиперпараметров.",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.prediction_sanity",
+      "check_name": "Проверка предсказаний",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "has_nan_pred": false,
+        "has_inf_pred": false,
+        "n_used": 607,
+        "task_resolved": "classification",
+        "pred_unique_count": 2,
+        "dominant_class_share": 0.886326194398682,
+        "proba_extreme_share": 0.0032948929159802307
+      },
+      "evidence": {
+        "examples_problematic": [],
+        "notes": []
+      },
+      "message": "Грубых проблем в предсказаниях не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.threshold_report",
+      "check_name": "Отчет по порогам классификации",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "best_threshold": 0.9,
+        "best_metric_value": 0.91303214149388,
+        "metric_by_threshold": {
+          "precision": [
+            0.9261021959173158,
+            0.9288807266769293,
+            0.929117128679679,
+            0.9207851713293167,
+            0.9114609010169575,
+            0.9173522030571291,
+            0.9176456399123415,
+            0.9071304026013515,
+            0.911201262224612
+          ],
+          "recall": [
+            0.28171334431630973,
+            0.4794069192751236,
+            0.6144975288303131,
+            0.7133443163097198,
+            0.7891268533772653,
+            0.8583196046128501,
+            0.8978583196046128,
+            0.9126853377265239,
+            0.9258649093904449
+          ],
+          "f1": [
+            0.34289879349008767,
+            0.5740573554021919,
+            0.6984901580568315,
+            0.777577053181271,
+            0.8317400968662154,
+            0.8799998434881946,
+            0.9060389156670248,
+            0.9096719169629969,
+            0.91303214149388
+          ]
+        }
+      },
+      "evidence": {
+        "thresholds": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "notes": []
+      },
+      "message": "Пороговый анализ выполнен, критичных проблем не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.robustness.cv_stability",
+      "check_name": "Стабильность на кросс-валидации",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "cv_mean": 0.9012134166795408,
+        "cv_std": 0.006057622916695304,
+        "cv_min": 0.8933718423023095,
+        "cv_max": 0.9100788628515228,
+        "cv_range": 0.01670702054921336,
+        "n_used": 1733,
+        "folds": 4
+      },
+      "evidence": {
+        "scores": [
+          0.9024576983563124,
+          0.8933718423023095,
+          0.9100788628515228,
+          0.8989452632080188
+        ],
+        "metric_name": "f1",
+        "task_resolved": "classification",
+        "notes": []
+      },
+      "message": "Метрика на фолдах стабильна.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "robustness"
+      ]
+    },
+    {
+      "check_id": "model.robustness.bootstrap_stability",
+      "check_name": "Стабильность на повторных разбиениях",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "mean": 0.8992983199395196,
+        "std": 0.005161166448003988,
+        "min": 0.8949604670065765,
+        "max": 0.9086601064519162,
+        "range": 0.013699639445339695,
+        "n_runs": 6
+      },
+      "evidence": {
+        "scores": [
+          0.8949604670065765,
+          0.8949973850792778,
+          0.9086601064519162,
+          0.9032871715373231,
+          0.8989243225554464,
+          0.8949604670065765
+        ],
+        "test_size": 0.2,
+        "metric_name": "f1",
+        "notes": []
+      },
+      "message": "Метрика на повторных разбиениях стабильна.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "robustness"
+      ]
+    },
+    {
+      "check_id": "model.robustness.noise_sensitivity",
+      "check_name": "Чувствительность к шуму",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "metric_original": 0.9066565472073598,
+        "metric_noisy": 0.9066565472073598,
+        "drop": 0.0,
+        "n_used": 607
+      },
+      "evidence": {
+        "noise_mode": "gaussian",
+        "noise_params": {
+          "noise_scale": 0.01,
+          "round_decimals": 2
+        },
+        "columns_used": [
+          "income_signal",
+          "income_signal_copy",
+          "credit_index",
+          "debt_ratio",
+          "age",
+          "income_signal_missing"
+        ],
+        "metric_name": "f1",
+        "notes": []
+      },
+      "message": "Модель устойчива к небольшому шуму в числовых признаках.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "robustness"
+      ]
+    },
+    {
+      "check_id": "model.robustness.calibration_check",
+      "check_name": "Калибровка вероятностей",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "n_bins": 10,
+        "n_used": 607,
+        "brier_score": 0.14449308311107795
+      },
+      "evidence": {
+        "notes": []
+      },
+      "message": "Критичных проблем калибровки вероятностей не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "robustness"
+      ]
+    },
+    {
+      "check_id": "model.robustness.subgroup_metrics",
+      "check_name": "Метрики по подгруппам",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "overall_metric": 0.9066565472073598,
+        "worst_group_metric": 0.8887405943014922,
+        "worst_group_size": 201,
+        "groups_evaluated": 4
+      },
+      "evidence": {
+        "worst_groups": [
+          {
+            "group_key": {
+              "region": "north"
+            },
+            "size": 201,
+            "metric": 0.8887405943014922
+          },
+          {
+            "group_key": {
+              "region": "east"
+            },
+            "size": 133,
+            "metric": 0.8932455104703909
+          },
+          {
+            "group_key": {
+              "region": "west"
+            },
+            "size": 95,
+            "metric": 0.896282125431923
+          },
+          {
+            "group_key": {
+              "region": "south"
+            },
+            "size": 178,
+            "metric": 0.9434546735526892
+          }
+        ],
+        "groupby_columns": [
+          "region"
+        ],
+        "metric_name": "f1",
+        "notes": []
+      },
+      "message": "Критично слабых подгрупп не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "robustness"
+      ]
+    },
+    {
+      "check_id": "model.interpretability.permutation_importance",
+      "check_name": "Важность признаков перестановкой",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "baseline_metric": 0.9066565472073598,
+        "importance_top_n": {
+          "debt_ratio": 0.03826988149706678,
+          "income_signal_missing": 0.01357820018458833,
+          "income_signal_copy": 0.010259600125468282,
+          "age": 0.007329093627927219,
+          "credit_index": 0.004116883034505525,
+          "region": 0.0018591248749299516,
+          "income_signal": 0.0,
+          "segment": 0.0
+        },
+        "max_importance": 0.03826988149706678,
+        "suspicious_in_top_count": 0,
+        "n_features_used": 8,
+        "n_rows_used": 607
+      },
+      "evidence": {
+        "top_features": [
+          {
+            "feature": "debt_ratio",
+            "importance": 0.03826988149706678
+          },
+          {
+            "feature": "income_signal_missing",
+            "importance": 0.01357820018458833
+          },
+          {
+            "feature": "income_signal_copy",
+            "importance": 0.010259600125468282
+          },
+          {
+            "feature": "age",
+            "importance": 0.007329093627927219
+          },
+          {
+            "feature": "credit_index",
+            "importance": 0.004116883034505525
+          },
+          {
+            "feature": "region",
+            "importance": 0.0018591248749299516
+          },
+          {
+            "feature": "income_signal",
+            "importance": 0.0
+          },
+          {
+            "feature": "segment",
+            "importance": 0.0
+          }
+        ],
+        "suspicious_in_top": [],
+        "metric_name": "f1",
+        "task_resolved": "classification",
+        "notes": []
+      },
+      "message": "Важность признаков рассчитана, критичных подозрений не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "interpretability"
+      ]
+    },
+    {
+      "check_id": "model.interpretability.top_features_sanity",
+      "check_name": "Проверка важных признаков",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "suspicious_in_top_count": 0,
+        "checked_top_n": 8
+      },
+      "evidence": {
+        "suspicious_in_top": [],
+        "source": "metadata",
+        "top_features": [
+          "debt_ratio",
+          "income_signal_missing",
+          "income_signal_copy",
+          "age",
+          "credit_index",
+          "region",
+          "income_signal",
+          "segment"
+        ]
+      },
+      "message": "Подозрительных признаков среди top_features не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "interpretability"
+      ]
+    },
+    {
+      "check_id": "model.interpretability.error_slices",
+      "check_name": "Срезы ошибок",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "overall_metric": 0.9066565472073598,
+        "worst_slice_metric": 0.8887405943014922,
+        "worst_gap_from_overall": 0.01791595290586756,
+        "slices_evaluated": 4
+      },
+      "evidence": {
+        "worst_slices": [
+          {
+            "slice_key": {
+              "region": "north"
+            },
+            "size": 201,
+            "metric": 0.8887405943014922,
+            "gap_from_overall": 0.01791595290586756
+          },
+          {
+            "slice_key": {
+              "region": "east"
+            },
+            "size": 133,
+            "metric": 0.8932455104703909,
+            "gap_from_overall": 0.013411036736968862
+          },
+          {
+            "slice_key": {
+              "region": "west"
+            },
+            "size": 95,
+            "metric": 0.896282125431923,
+            "gap_from_overall": 0.010374421775436793
+          },
+          {
+            "slice_key": {
+              "region": "south"
+            },
+            "size": 178,
+            "metric": 0.9434546735526892,
+            "gap_from_overall": 0.0
+          }
+        ],
+        "slice_columns": [
+          "region"
+        ],
+        "metric_name": "f1",
+        "task_resolved": "classification",
+        "notes": []
+      },
+      "message": "Срезов с заметно худшей метрикой не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "interpretability"
+      ]
+    },
+    {
+      "check_id": "model.interpretability.residual_analysis",
+      "check_name": "Анализ остатков регрессии",
+      "status": "WARN",
+      "severity": "low",
+      "metrics": {},
+      "evidence": {},
+      "message": "Анализ остатков применим только к регрессионной задаче.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "interpretability"
+      ]
+    },
+    {
+      "check_id": "unified.imbalance_metric_misleading",
+      "check_name": "Симптом модели связан с дисбалансом",
+      "status": "WARN",
+      "severity": "high",
+      "metrics": {},
+      "evidence": {
+        "diagnostic_relation": {
+          "relation_type": "data_issue_probably_explains_model_symptom",
+          "model_symptom": "Проблемные метрики, порог, калибровка, baseline comparison или нестабильность оценки.",
+          "likely_cause": "Дисбаланс классов/target.",
+          "confidence": "high",
+          "data_check_ids": [
+            "data.derived.target_imbalance"
+          ],
+          "model_check_ids": [
+            "model.quality.basic_metrics",
+            "model.quality.threshold_report",
+            "model.quality.baseline_comparison",
+            "model.robustness.calibration_check",
+            "model.robustness.cv_stability"
+          ],
+          "why": "При дисбалансе модель может оптимизироваться под большинство, терять recall/F1 по меньшинству и давать плохо калиброванные вероятности.",
+          "validation_steps": [
+            "Проверить confusion matrix/recall/F1 по классам.",
+            "Сравнить stratified split, class weights или resampling.",
+            "Подобрать threshold после балансировки и сравнить report comparison."
+          ]
+        },
+        "source_rule_id": "unified.rule.imbalance_metric_misleading",
+        "rule_reason": "Дисбаланс таргета и проблемное качество модели",
+        "rule_facts": {
+          "data.derived.target_imbalance": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "task_resolved": "classification",
+              "classes_count": 2,
+              "min_class_share": 0.08193883439122908,
+              "max_min_ratio": 11.204225352112676
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": []
+          },
+          "model.quality.baseline_comparison": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metric_model": 0.9066565472073598,
+              "metric_baseline": 0.8782106806614697,
+              "improvement": 0.028445866545890097,
+              "metric_name": "f1"
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.threshold_report": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "best_threshold": 0.9,
+              "best_metric_value": 0.91303214149388,
+              "metric_by_threshold": {
+                "precision": [
+                  0.9261021959173158,
+                  0.9288807266769293,
+                  0.929117128679679,
+                  0.9207851713293167,
+                  0.9114609010169575,
+                  0.9173522030571291,
+                  0.9176456399123415,
+                  0.9071304026013515,
+                  0.911201262224612
+                ],
+                "recall": [
+                  0.28171334431630973,
+                  0.4794069192751236,
+                  0.6144975288303131,
+                  0.7133443163097198,
+                  0.7891268533772653,
+                  0.8583196046128501,
+                  0.8978583196046128,
+                  0.9126853377265239,
+                  0.9258649093904449
+                ],
+                "f1": [
+                  0.34289879349008767,
+                  0.5740573554021919,
+                  0.6984901580568315,
+                  0.777577053181271,
+                  0.8317400968662154,
+                  0.8799998434881946,
+                  0.9060389156670248,
+                  0.9096719169629969,
+                  0.91303214149388
+                ]
+              }
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.robustness.calibration_check": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "n_bins": 10,
+              "n_used": 607,
+              "brier_score": 0.14449308311107795
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "model.robustness.cv_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "cv_mean": 0.9012134166795408,
+              "cv_std": 0.006057622916695304,
+              "cv_min": 0.8933718423023095,
+              "cv_max": 0.9100788628515228,
+              "cv_range": 0.01670702054921336,
+              "n_used": 1733,
+              "folds": 4
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          }
+        }
+      },
+      "message": "Дисбаланс таргета является вероятным объяснением проблем качества, порога, калибровки или устойчивости модели.",
+      "recommendation": "Используйте метрики, чувствительные к меньшинству, стратифицированные разбиения, class weights/балансировку и отдельный подбор порога.",
+      "tags": [
+        "unified",
+        "link_rule",
+        "imbalance"
+      ]
+    }
+  ],
+  "summary": {
+    "total_checks": 29,
+    "ok_count": 24,
+    "warn_count": 5,
+    "fail_count": 0,
+    "severity_low_count": 25,
+    "severity_medium_count": 3,
+    "severity_high_count": 1,
+    "top_risks": [
+      "data.derived.correlation_pairs: Обнаружены сильно коррелирующие числовые признаки.",
+      "data.derived.target_imbalance: Обнаружен дисбаланс классов целевой переменной.",
+      "model.quality.baseline_comparison: Модель слабо превосходит простой baseline или не превосходит его.",
+      "model.interpretability.residual_analysis: Анализ остатков применим только к регрессионной задаче.",
+      "unified.imbalance_metric_misleading: Дисбаланс таргета является вероятным объяснением проблем качества, порога, калибровки или устойчивости модели."
+    ]
+  },
+  "metadata": {
+    "suite_type": "unified",
+    "config": {
+      "enable_heavy_checks": true,
+      "enable_link_rules": true,
+      "link_rules_config": {
+        "enable_severity_bumps": true,
+        "enable_append_messages": true,
+        "emit_unified_results": true,
+        "stop_on_first_match": false
+      },
+      "custom_link_rules": null,
+      "use_patched_results_in_all": true,
+      "random_state": 42,
+      "run_label": null,
+      "data_config": {
+        "enable_heavy_checks": true,
+        "max_rows": null,
+        "sample_size": null,
+        "random_state": 42,
+        "include_checks": null,
+        "exclude_checks": null,
+        "key_columns": null,
+        "rules": [
+          {
+            "column": "age",
+            "kind": "range",
+            "min_value": 18.0,
+            "max_value": 90.0,
+            "allowed_values": null,
+            "allow_nulls": true,
+            "name": "age_18_90"
+          },
+          {
+            "column": "debt_ratio",
+            "kind": "range",
+            "min_value": 0.0,
+            "max_value": 1.2,
+            "allowed_values": null,
+            "allow_nulls": true,
+            "name": "debt_ratio_range"
+          }
+        ],
+        "include_vif": true,
+        "require_target_checks": true,
+        "corr_warn": 0.75,
+        "corr_fail": 0.9,
+        "outliers_warn_share": 0.015,
+        "outliers_fail_share": 0.04
+      },
+      "model_config_profile": {
+        "enable_heavy_checks": true,
+        "max_rows": null,
+        "sample_size": 900,
+        "random_state": 42,
+        "include_checks": null,
+        "exclude_checks": null,
+        "task": "classification",
+        "key_metric": "f1",
+        "enable_threshold_report": true,
+        "warn_if_below": 0.9,
+        "fail_if_below": 0.8,
+        "gap_warn": 0.03,
+        "gap_fail": 0.1,
+        "improvement_warn": 0.03,
+        "improvement_fail": 0.005,
+        "enable_calibration": true,
+        "enable_noise_sensitivity": true,
+        "cv_folds": 4,
+        "cv_warn_std": 0.02,
+        "cv_fail_std": 0.06,
+        "bootstrap_runs": 6,
+        "bootstrap_warn_std": 0.02,
+        "bootstrap_fail_std": 0.06,
+        "perm_importance_top_n": 12,
+        "perm_repeats": 2,
+        "subgroup_columns": [
+          "region"
+        ],
+        "slice_columns": [
+          "region"
+        ]
+      },
+      "run_data": true,
+      "run_model": true,
+      "enable_heavy_checks_hint": true
+    },
+    "data_suite": "data.advanced",
+    "model_suite": "model.extended",
+    "summary_unified": {
+      "total_checks": 29,
+      "total_data_checks": 14,
+      "total_model_checks": 14,
+      "total_unified_checks": 1,
+      "ok_count": 24,
+      "warn_count": 5,
+      "fail_count": 0,
+      "severity_low_count": 25,
+      "severity_medium_count": 3,
+      "severity_high_count": 1,
+      "top_risks": [
+        "data.derived.correlation_pairs: Обнаружены сильно коррелирующие числовые признаки.",
+        "data.derived.target_imbalance: Обнаружен дисбаланс классов целевой переменной.",
+        "model.quality.baseline_comparison: Модель слабо превосходит простой baseline или не превосходит его.",
+        "model.interpretability.residual_analysis: Анализ остатков применим только к регрессионной задаче.",
+        "unified.imbalance_metric_misleading: Дисбаланс таргета является вероятным объяснением проблем качества, порога, калибровки или устойчивости модели."
+      ]
+    },
+    "rule_executions": [
+      {
+        "rule_id": "unified.rule.pipeline_or_feature_breakage",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.quality.prediction_sanity": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "has_nan_pred": false,
+              "has_inf_pred": false,
+              "n_used": 607,
+              "task_resolved": "classification",
+              "pred_unique_count": 2,
+              "dominant_class_share": 0.886326194398682,
+              "proba_extreme_share": 0.0032948929159802307
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.leakage_confirmed_by_multiple_signals",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.leakage_heuristics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "suspicious_by_name_count": 0,
+              "suspicious_by_signal_count": 0
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": []
+          },
+          "model.interpretability.top_features_sanity": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "suspicious_in_top_count": 0,
+              "checked_top_n": 8
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9071314210521815,
+              "metric_test": 0.9066565472073598,
+              "gap": 0.00047487384482169936,
+              "n_train": 1126,
+              "n_test": 607
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.leakage_suspected_from_top_features",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.interpretability.top_features_sanity": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "suspicious_in_top_count": 0,
+              "checked_top_n": 8
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_leakage_signal",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.leakage_heuristics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "suspicious_by_name_count": 0,
+              "suspicious_by_signal_count": 0
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": []
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.interpretability.top_features_sanity": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "suspicious_in_top_count": 0,
+              "checked_top_n": 8
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9071314210521815,
+              "metric_test": 0.9066565472073598,
+              "gap": 0.00047487384482169936,
+              "n_train": 1126,
+              "n_test": 607
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.leakage_heuristics",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.generalization_risk_from_train_test_gap",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9071314210521815,
+              "metric_test": 0.9066565472073598,
+              "gap": 0.00047487384482169936,
+              "n_train": 1126,
+              "n_test": 607
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.data_shift_impact",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.drift_categorical": {
+            "exists": false
+          },
+          "data.derived.drift_numeric": {
+            "exists": false
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9071314210521815,
+              "metric_test": 0.9066565472073598,
+              "gap": 0.00047487384482169936,
+              "n_train": 1126,
+              "n_test": 607
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.training_instability_cv",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.robustness.cv_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "cv_mean": 0.9012134166795408,
+              "cv_std": 0.006057622916695304,
+              "cv_min": 0.8933718423023095,
+              "cv_max": 0.9100788628515228,
+              "cv_range": 0.01670702054921336,
+              "n_used": 1733,
+              "folds": 4
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.training_instability_bootstrap",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.robustness.bootstrap_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "mean": 0.8992983199395196,
+              "std": 0.005161166448003988,
+              "min": 0.8949604670065765,
+              "max": 0.9086601064519162,
+              "range": 0.013699639445339695,
+              "n_runs": 6
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.low_signal_or_bad_label",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.quality.baseline_comparison": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metric_model": 0.9066565472073598,
+              "metric_baseline": 0.8782106806614697,
+              "improvement": 0.028445866545890097,
+              "metric_name": "f1"
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_missing_values",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.missing_values": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "missing_share_overall": 0.0,
+              "missing_share_by_col": {
+                "income_signal": 0.0,
+                "income_signal_copy": 0.0,
+                "credit_index": 0.0,
+                "debt_ratio": 0.0,
+                "age": 0.0,
+                "region": 0.0,
+                "segment": 0.0,
+                "income_signal_missing": 0.0
+              },
+              "cols_over_warn": 0,
+              "cols_over_fail": 0
+            },
+            "tags": [
+              "data",
+              "basic"
+            ],
+            "columns": []
+          },
+          "model.interpretability.error_slices": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "overall_metric": 0.9066565472073598,
+              "worst_slice_metric": 0.8887405943014922,
+              "worst_gap_from_overall": 0.01791595290586756,
+              "slices_evaluated": 4
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "region"
+            ]
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.robustness.bootstrap_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "mean": 0.8992983199395196,
+              "std": 0.005161166448003988,
+              "min": 0.8949604670065765,
+              "max": 0.9086601064519162,
+              "range": 0.013699639445339695,
+              "n_runs": 6
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "model.robustness.cv_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "cv_mean": 0.9012134166795408,
+              "cv_std": 0.006057622916695304,
+              "cv_min": 0.8933718423023095,
+              "cv_max": 0.9100788628515228,
+              "cv_range": 0.01670702054921336,
+              "n_used": 1733,
+              "folds": 4
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "model.robustness.subgroup_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "overall_metric": 0.9066565472073598,
+              "worst_group_metric": 0.8887405943014922,
+              "worst_group_size": 201,
+              "groups_evaluated": 4
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": [
+              "region"
+            ]
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.basic.missing_values",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_type_issue",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.type_consistency": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "schema_mismatches_count": 0,
+              "coercion_fail_share_by_col": {},
+              "columns_with_issues_count": 0
+            },
+            "tags": [
+              "data",
+              "basic"
+            ],
+            "columns": []
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.prediction_sanity": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "has_nan_pred": false,
+              "has_inf_pred": false,
+              "n_used": 607,
+              "task_resolved": "classification",
+              "pred_unique_count": 2,
+              "dominant_class_share": 0.886326194398682,
+              "proba_extreme_share": 0.0032948929159802307
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.basic.type_consistency",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_format_issue",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.format_inconsistency": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "dirty_share_by_col": {
+                "region": 0.0,
+                "segment": 0.0
+              },
+              "patterns_count_by_col": {
+                "region": 0,
+                "segment": 0
+              },
+              "columns_flagged_count": 0
+            },
+            "tags": [
+              "data",
+              "basic"
+            ],
+            "columns": []
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.prediction_sanity": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "has_nan_pred": false,
+              "has_inf_pred": false,
+              "n_used": 607,
+              "task_resolved": "classification",
+              "pred_unique_count": 2,
+              "dominant_class_share": 0.886326194398682,
+              "proba_extreme_share": 0.0032948929159802307
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.basic.format_inconsistency",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_high_cardinality",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.categorical_cardinality": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "unique_count_by_col": {
+                "region": 4,
+                "segment": 4
+              },
+              "unique_ratio_by_col": {
+                "region": 0.002308136180034622,
+                "segment": 0.002308136180034622
+              },
+              "non_missing_count_by_col": {
+                "region": 1733,
+                "segment": 1733
+              },
+              "suspicious_cols_count": 0
+            },
+            "tags": [
+              "data",
+              "basic"
+            ],
+            "columns": []
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9071314210521815,
+              "metric_test": 0.9066565472073598,
+              "gap": 0.00047487384482169936,
+              "n_train": 1126,
+              "n_test": 607
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.basic.categorical_cardinality",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_zero_variance",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.descriptive_stats_sanity": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "zero_variance_cols_count": 0,
+              "zero_variance_cols_share": 0.0,
+              "numeric_cols_count": 6
+            },
+            "tags": [
+              "data",
+              "basic"
+            ],
+            "columns": []
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.prediction_sanity": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "has_nan_pred": false,
+              "has_inf_pred": false,
+              "n_used": 607,
+              "task_resolved": "classification",
+              "pred_unique_count": 2,
+              "dominant_class_share": 0.886326194398682,
+              "proba_extreme_share": 0.0032948929159802307
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.basic.descriptive_stats_sanity",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_outliers",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.outliers_univariate": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "outlier_share_by_col": {
+                "income_signal": 0.0,
+                "income_signal_copy": 0.009232544720138488,
+                "credit_index": 0.0075014425851125215,
+                "debt_ratio": 0.005770340450086555,
+                "age": 0.0,
+                "income_signal_missing": 0.0
+              },
+              "cols_over_warn": 0,
+              "cols_over_fail": 0
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": [
+              "credit_index",
+              "debt_ratio",
+              "income_signal_copy"
+            ]
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.interpretability.residual_analysis": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "low",
+            "metrics": {},
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": []
+          },
+          "model.robustness.bootstrap_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "mean": 0.8992983199395196,
+              "std": 0.005161166448003988,
+              "min": 0.8949604670065765,
+              "max": 0.9086601064519162,
+              "range": 0.013699639445339695,
+              "n_runs": 6
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "model.robustness.cv_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "cv_mean": 0.9012134166795408,
+              "cv_std": 0.006057622916695304,
+              "cv_min": 0.8933718423023095,
+              "cv_max": 0.9100788628515228,
+              "cv_range": 0.01670702054921336,
+              "n_used": 1733,
+              "folds": 4
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "model.robustness.noise_sensitivity": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_original": 0.9066565472073598,
+              "metric_noisy": 0.9066565472073598,
+              "drop": 0.0,
+              "n_used": 607
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing"
+            ]
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.outliers_univariate",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [
+                "credit_index",
+                "debt_ratio",
+                "income_signal_copy"
+              ],
+              "matched_columns": [
+                "credit_index",
+                "debt_ratio",
+                "income_signal_copy"
+              ],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.missing_values_impact_escalation",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.missing_values": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "missing_share_overall": 0.0,
+              "missing_share_by_col": {
+                "income_signal": 0.0,
+                "income_signal_copy": 0.0,
+                "credit_index": 0.0,
+                "debt_ratio": 0.0,
+                "age": 0.0,
+                "region": 0.0,
+                "segment": 0.0,
+                "income_signal_missing": 0.0
+              },
+              "cols_over_warn": 0,
+              "cols_over_fail": 0
+            },
+            "tags": [
+              "data",
+              "basic"
+            ],
+            "columns": []
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.robustness.cv_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "cv_mean": 0.9012134166795408,
+              "cv_std": 0.006057622916695304,
+              "cv_min": 0.8933718423023095,
+              "cv_max": 0.9100788628515228,
+              "cv_range": 0.01670702054921336,
+              "n_used": 1733,
+              "folds": 4
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_correlation",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.correlation_pairs": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "strong_pairs_count_warn": 1,
+              "strong_pairs_count_fail": 0,
+              "max_abs_corr": 0.830063314494498
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": [
+              "income_signal",
+              "income_signal_copy"
+            ]
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9071314210521815,
+              "metric_test": 0.9066565472073598,
+              "gap": 0.00047487384482169936,
+              "n_train": 1126,
+              "n_test": 607
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.robustness.bootstrap_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "mean": 0.8992983199395196,
+              "std": 0.005161166448003988,
+              "min": 0.8949604670065765,
+              "max": 0.9086601064519162,
+              "range": 0.013699639445339695,
+              "n_runs": 6
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "model.robustness.cv_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "cv_mean": 0.9012134166795408,
+              "cv_std": 0.006057622916695304,
+              "cv_min": 0.8933718423023095,
+              "cv_max": 0.9100788628515228,
+              "cv_range": 0.01670702054921336,
+              "n_used": 1733,
+              "folds": 4
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.correlation_pairs",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [
+                "income_signal",
+                "income_signal_copy"
+              ],
+              "matched_columns": [
+                "income_signal",
+                "income_signal_copy"
+              ],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_vif",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.multicollinearity_vif": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "cols_over_warn": 0,
+              "cols_over_fail": 0,
+              "max_vif": 3.770431530443098
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing"
+            ]
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9071314210521815,
+              "metric_test": 0.9066565472073598,
+              "gap": 0.00047487384482169936,
+              "n_train": 1126,
+              "n_test": 607
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.robustness.bootstrap_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "mean": 0.8992983199395196,
+              "std": 0.005161166448003988,
+              "min": 0.8949604670065765,
+              "max": 0.9086601064519162,
+              "range": 0.013699639445339695,
+              "n_runs": 6
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "model.robustness.cv_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "cv_mean": 0.9012134166795408,
+              "cv_std": 0.006057622916695304,
+              "cv_min": 0.8933718423023095,
+              "cv_max": 0.9100788628515228,
+              "cv_range": 0.01670702054921336,
+              "n_used": 1733,
+              "folds": 4
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.multicollinearity_vif",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing"
+              ],
+              "matched_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing"
+              ],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_missingness_pattern",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.missingness_patterns": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "strong_missing_pairs_warn": 0,
+              "strong_missing_pairs_fail": 0,
+              "max_abs_missing_corr": 0.0
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": []
+          },
+          "model.interpretability.error_slices": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "overall_metric": 0.9066565472073598,
+              "worst_slice_metric": 0.8887405943014922,
+              "worst_gap_from_overall": 0.01791595290586756,
+              "slices_evaluated": 4
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "region"
+            ]
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.robustness.bootstrap_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "mean": 0.8992983199395196,
+              "std": 0.005161166448003988,
+              "min": 0.8949604670065765,
+              "max": 0.9086601064519162,
+              "range": 0.013699639445339695,
+              "n_runs": 6
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "model.robustness.cv_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "cv_mean": 0.9012134166795408,
+              "cv_std": 0.006057622916695304,
+              "cv_min": 0.8933718423023095,
+              "cv_max": 0.9100788628515228,
+              "cv_range": 0.01670702054921336,
+              "n_used": 1733,
+              "folds": 4
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "model.robustness.subgroup_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "overall_metric": 0.9066565472073598,
+              "worst_group_metric": 0.8887405943014922,
+              "worst_group_size": 201,
+              "groups_evaluated": 4
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": [
+              "region"
+            ]
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.missingness_patterns",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_numeric_drift",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.drift_numeric": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9071314210521815,
+              "metric_test": 0.9066565472073598,
+              "gap": 0.00047487384482169936,
+              "n_train": 1126,
+              "n_test": 607
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.drift_numeric",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_categorical_drift",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.drift_categorical": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "baseline_metric": 0.9066565472073598,
+              "importance_top_n": {
+                "debt_ratio": 0.03826988149706678,
+                "income_signal_missing": 0.01357820018458833,
+                "income_signal_copy": 0.010259600125468282,
+                "age": 0.007329093627927219,
+                "credit_index": 0.004116883034505525,
+                "region": 0.0018591248749299516,
+                "income_signal": 0.0,
+                "segment": 0.0
+              },
+              "max_importance": 0.03826988149706678,
+              "suspicious_in_top_count": 0,
+              "n_features_used": 8,
+              "n_rows_used": 607
+            },
+            "tags": [
+              "model",
+              "interpretability"
+            ],
+            "columns": [
+              "age",
+              "credit_index",
+              "debt_ratio",
+              "income_signal",
+              "income_signal_copy",
+              "income_signal_missing",
+              "region",
+              "segment"
+            ]
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9071314210521815,
+              "metric_test": 0.9066565472073598,
+              "gap": 0.00047487384482169936,
+              "n_train": 1126,
+              "n_test": 607
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.drift_categorical",
+              "left_columns": [
+                "age",
+                "credit_index",
+                "debt_ratio",
+                "income_signal",
+                "income_signal_copy",
+                "income_signal_missing",
+                "region",
+                "segment"
+              ],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.imbalance_metric_misleading",
+        "fired": true,
+        "reason": "При дисбалансе таргета модель может хорошо угадывать большинство, но плохо работать по целевому меньшинству, порогам и вероятностям.",
+        "facts": {
+          "data.derived.target_imbalance": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "task_resolved": "classification",
+              "classes_count": 2,
+              "min_class_share": 0.08193883439122908,
+              "max_min_ratio": 11.204225352112676
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": []
+          },
+          "model.quality.baseline_comparison": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metric_model": 0.9066565472073598,
+              "metric_baseline": 0.8782106806614697,
+              "improvement": 0.028445866545890097,
+              "metric_name": "f1"
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.threshold_report": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "best_threshold": 0.9,
+              "best_metric_value": 0.91303214149388,
+              "metric_by_threshold": {
+                "precision": [
+                  0.9261021959173158,
+                  0.9288807266769293,
+                  0.929117128679679,
+                  0.9207851713293167,
+                  0.9114609010169575,
+                  0.9173522030571291,
+                  0.9176456399123415,
+                  0.9071304026013515,
+                  0.911201262224612
+                ],
+                "recall": [
+                  0.28171334431630973,
+                  0.4794069192751236,
+                  0.6144975288303131,
+                  0.7133443163097198,
+                  0.7891268533772653,
+                  0.8583196046128501,
+                  0.8978583196046128,
+                  0.9126853377265239,
+                  0.9258649093904449
+                ],
+                "f1": [
+                  0.34289879349008767,
+                  0.5740573554021919,
+                  0.6984901580568315,
+                  0.777577053181271,
+                  0.8317400968662154,
+                  0.8799998434881946,
+                  0.9060389156670248,
+                  0.9096719169629969,
+                  0.91303214149388
+                ]
+              }
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.robustness.calibration_check": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "n_bins": 10,
+              "n_used": 607,
+              "brier_score": 0.14449308311107795
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          },
+          "model.robustness.cv_stability": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "cv_mean": 0.9012134166795408,
+              "cv_std": 0.006057622916695304,
+              "cv_min": 0.8933718423023095,
+              "cv_max": 0.9100788628515228,
+              "cv_range": 0.01670702054921336,
+              "n_used": 1733,
+              "folds": 4
+            },
+            "tags": [
+              "model",
+              "robustness"
+            ],
+            "columns": []
+          }
+        },
+        "actions": [
+          {
+            "action_type": "ADD_UNIFIED_RESULT",
+            "target_check_id": null,
+            "new_severity": null,
+            "bump_by_one_level": false,
+            "text": null,
+            "tags_to_add": [],
+            "unified_result": {
+              "check_id": "unified.imbalance_metric_misleading",
+              "check_name": "Симптом модели связан с дисбалансом",
+              "status": "WARN",
+              "severity": "high",
+              "metrics": {},
+              "evidence": {
+                "diagnostic_relation": {
+                  "relation_type": "data_issue_probably_explains_model_symptom",
+                  "model_symptom": "Проблемные метрики, порог, калибровка, baseline comparison или нестабильность оценки.",
+                  "likely_cause": "Дисбаланс классов/target.",
+                  "confidence": "high",
+                  "data_check_ids": [
+                    "data.derived.target_imbalance"
+                  ],
+                  "model_check_ids": [
+                    "model.quality.basic_metrics",
+                    "model.quality.threshold_report",
+                    "model.quality.baseline_comparison",
+                    "model.robustness.calibration_check",
+                    "model.robustness.cv_stability"
+                  ],
+                  "why": "При дисбалансе модель может оптимизироваться под большинство, терять recall/F1 по меньшинству и давать плохо калиброванные вероятности.",
+                  "validation_steps": [
+                    "Проверить confusion matrix/recall/F1 по классам.",
+                    "Сравнить stratified split, class weights или resampling.",
+                    "Подобрать threshold после балансировки и сравнить report comparison."
+                  ]
+                }
+              },
+              "message": "Дисбаланс таргета является вероятным объяснением проблем качества, порога, калибровки или устойчивости модели.",
+              "recommendation": "Используйте метрики, чувствительные к меньшинству, стратифицированные разбиения, class weights/балансировку и отдельный подбор порога.",
+              "tags": [
+                "unified",
+                "link_rule",
+                "imbalance"
+              ]
+            },
+            "reason": "Дисбаланс таргета и проблемное качество модели"
+          }
+        ]
+      },
+      {
+        "rule_id": "unified.rule.duplicate_leak_risk",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.duplicate_keys": {
+            "exists": false
+          },
+          "data.basic.duplicate_rows": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "duplicate_rows_count": 0,
+              "duplicate_rows_share": 0.0
+            },
+            "tags": [
+              "data",
+              "basic"
+            ],
+            "columns": []
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.899505766062603,
+                "precision": 0.9164297480492435,
+                "recall": 0.899505766062603,
+                "f1": 0.9066565472073598,
+                "roc_auc": 0.8892639138240575,
+                "log_loss": 0.4519206975107013
+              },
+              "n_test": 607,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.9066565472073598
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      }
+    ]
+  }
+}

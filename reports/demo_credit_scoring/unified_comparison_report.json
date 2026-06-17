@@ -1,0 +1,1671 @@
+{
+  "schema_version": "0.1.0",
+  "suite_name": "unified.comparison",
+  "suite_version": "0.1.0",
+  "created_at": "2026-05-24T14:41:48.220006+00:00",
+  "results": [
+    {
+      "check_id": "data.basic.schema_overview",
+      "check_name": "Обзор схемы данных",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "n_rows": 1872,
+        "n_cols": 8,
+        "dtypes_count": {
+          "float64": 5,
+          "str": 3
+        }
+      },
+      "evidence": {
+        "columns": [
+          "income_signal",
+          "income_signal_copy",
+          "credit_index",
+          "debt_ratio",
+          "age",
+          "region",
+          "segment",
+          "client_code"
+        ],
+        "dtypes_by_col": {
+          "income_signal": "float64",
+          "income_signal_copy": "float64",
+          "credit_index": "float64",
+          "debt_ratio": "float64",
+          "age": "float64",
+          "region": "str",
+          "segment": "str",
+          "client_code": "str"
+        },
+        "columns_truncated": false
+      },
+      "message": "Схема данных успешно собрана.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.derived.drift_numeric",
+      "check_name": "Дрейф числовых признаков",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "drift_score_by_col": {
+          "income_signal": 0.10754762254043876,
+          "income_signal_copy": 0.012970027627914688,
+          "credit_index": 0.0296070868365313,
+          "debt_ratio": 0.025827039004035407,
+          "age": 0.017188242969340517
+        },
+        "cols_over_warn": 1,
+        "cols_over_fail": 0,
+        "max_drift_score": 0.10754762254043876
+      },
+      "evidence": {
+        "top_drift_cols": [
+          {
+            "name": "income_signal",
+            "score": 0.10754762254043876
+          }
+        ],
+        "compared_groups": "train_vs_test",
+        "method": "psi"
+      },
+      "message": "Обнаружен сдвиг распределений числовых признаков.",
+      "recommendation": "Проверьте стабильность источников данных и влияние сдвига на качество модели.",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "data.derived.drift_categorical",
+      "check_name": "Дрейф категориальных признаков",
+      "status": "FAIL",
+      "severity": "high",
+      "metrics": {
+        "drift_score_by_col": {
+          "region": 1.950092128684853e-19,
+          "segment": 0.8592017255695383,
+          "client_code": 1.0
+        },
+        "cols_over_warn": 1,
+        "cols_over_fail": 1
+      },
+      "evidence": {
+        "top_drift_cols": [
+          {
+            "name": "region",
+            "p_value": 1.950092128684853e-19
+          }
+        ],
+        "compared_groups": "train_vs_test",
+        "method": "chi2"
+      },
+      "message": "Обнаружен сдвиг распределений категориальных признаков.",
+      "recommendation": "Проверьте стабильность категориальных источников и появление новых/исчезнувших категорий.",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "model.quality.basic_metrics",
+      "check_name": "Базовые метрики модели",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "metrics_test": {
+          "accuracy": 0.9253048780487805,
+          "precision": 0.9131309281842819,
+          "recall": 0.9253048780487805,
+          "f1": 0.8990968360857094,
+          "roc_auc": 0.7892612409649864,
+          "log_loss": 0.23793825265188742
+        },
+        "n_test": 656,
+        "task_resolved": "classification",
+        "key_metric": "f1",
+        "key_metric_value": 0.8990968360857094
+      },
+      "evidence": {
+        "notes": []
+      },
+      "message": "Ключевая метрика модели вышла за заданные пороги.",
+      "recommendation": "Проверьте выбранную метрику, baseline, признаки и разбиение данных. Если data-checks не объясняют слабое качество, проверьте класс модели, регуляризацию и подбор гиперпараметров.",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.train_vs_test_gap",
+      "check_name": "Разрыв качества train/test",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "metric_train": 0.9081180691146805,
+        "metric_test": 0.8990968360857094,
+        "gap": 0.009021233028971065,
+        "n_train": 1216,
+        "n_test": 656
+      },
+      "evidence": {
+        "metric_name": "f1",
+        "direction": "higher_is_better",
+        "task_resolved": "classification",
+        "notes": []
+      },
+      "message": "Существенного разрыва между train и test не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.baseline_comparison",
+      "check_name": "Сравнение с baseline",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "metric_model": 0.8990968360857094,
+        "metric_baseline": 0.8805115364497568,
+        "improvement": 0.01858529963595268,
+        "metric_name": "f1"
+      },
+      "evidence": {
+        "baseline_strategy": "most_frequent",
+        "task_resolved": "classification",
+        "direction": "higher_is_better",
+        "notes": []
+      },
+      "message": "Модель заметно лучше простого baseline.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.prediction_sanity",
+      "check_name": "Проверка предсказаний",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "has_nan_pred": false,
+        "has_inf_pred": false,
+        "n_used": 656,
+        "task_resolved": "classification",
+        "pred_unique_count": 2,
+        "dominant_class_share": 0.9878048780487805,
+        "proba_extreme_share": 0.2149390243902439
+      },
+      "evidence": {
+        "examples_problematic": [],
+        "notes": []
+      },
+      "message": "Обнаружены подозрительные свойства предсказаний модели.",
+      "recommendation": "Проверьте пайплайн признаков, соответствие схемы train/test, обучение модели, кодирование классов и распределение предсказаний.",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.threshold_report",
+      "check_name": "Отчет по порогам классификации",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "best_threshold": 0.4,
+        "best_metric_value": 0.9008468164613314,
+        "metric_by_threshold": {
+          "precision": [
+            0.8991576233634185,
+            0.8923536653571235,
+            0.8845258582590628,
+            0.9009441450389138,
+            0.9131309281842819,
+            0.9089318597896524,
+            0.9283186954575968,
+            0.9270247626140383,
+            0.8449420917608567
+          ],
+          "recall": [
+            0.8094512195121951,
+            0.885670731707317,
+            0.899390243902439,
+            0.9222560975609756,
+            0.9253048780487805,
+            0.9237804878048781,
+            0.9222560975609756,
+            0.9207317073170732,
+            0.9192073170731707
+          ],
+          "f1": [
+            0.8438600495630626,
+            0.8888781652528268,
+            0.8911058108126091,
+            0.9008468164613314,
+            0.8990968360857094,
+            0.8959632068365412,
+            0.8877883409448111,
+            0.8842037877188522,
+            0.8805115364497568
+          ]
+        }
+      },
+      "evidence": {
+        "thresholds": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "notes": []
+      },
+      "message": "Пороговый анализ выполнен, критичных проблем не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "unified.data_shift_impact",
+      "check_name": "Влияние сдвига данных",
+      "status": "FAIL",
+      "severity": "high",
+      "metrics": {},
+      "evidence": {
+        "diagnostic_relation": {
+          "relation_type": "data_issue_probably_explains_model_symptom",
+          "model_symptom": "Слабое качество или плохое обобщение модели.",
+          "likely_cause": "Сильный drift распределений признаков.",
+          "confidence": "high",
+          "data_check_ids": [
+            "data.derived.drift_numeric",
+            "data.derived.drift_categorical"
+          ],
+          "model_check_ids": [
+            "model.quality.basic_metrics",
+            "model.quality.train_vs_test_gap"
+          ],
+          "why": "Если распределения данных заметно изменились и модель одновременно деградирует, drift является сильной вероятной причиной.",
+          "validation_steps": [
+            "Сравнить качество на baseline/current выборках.",
+            "Проверить drift по важным признакам.",
+            "Переобучить или адаптировать модель и сравнить отчеты."
+          ]
+        },
+        "source_rule_id": "unified.rule.data_shift_impact",
+        "rule_reason": "Drift сопровождается деградацией модели",
+        "rule_facts": {
+          "data.derived.drift_categorical": {
+            "exists": true,
+            "status": "FAIL",
+            "severity": "high",
+            "metrics": {
+              "drift_score_by_col": {
+                "region": 1.950092128684853e-19,
+                "segment": 0.8592017255695383,
+                "client_code": 1.0
+              },
+              "cols_over_warn": 1,
+              "cols_over_fail": 1
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": [
+              "region"
+            ]
+          },
+          "data.derived.drift_numeric": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "drift_score_by_col": {
+                "income_signal": 0.10754762254043876,
+                "income_signal_copy": 0.012970027627914688,
+                "credit_index": 0.0296070868365313,
+                "debt_ratio": 0.025827039004035407,
+                "age": 0.017188242969340517
+              },
+              "cols_over_warn": 1,
+              "cols_over_fail": 0,
+              "max_drift_score": 0.10754762254043876
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": [
+              "income_signal"
+            ]
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9081180691146805,
+              "metric_test": 0.8990968360857094,
+              "gap": 0.009021233028971065,
+              "n_train": 1216,
+              "n_test": 656
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        }
+      },
+      "message": "Сильный сдвиг распределений признаков сопровождается ухудшением качества/обобщающей способности модели.",
+      "recommendation": "Проверьте актуальность данных, стабильность пайплайна подготовки признаков и рассмотрите переобучение/адаптацию модели на новых данных.",
+      "tags": [
+        "unified",
+        "link_rule",
+        "drift"
+      ]
+    }
+  ],
+  "summary": {
+    "total_checks": 9,
+    "ok_count": 4,
+    "warn_count": 3,
+    "fail_count": 2,
+    "severity_low_count": 4,
+    "severity_medium_count": 3,
+    "severity_high_count": 2,
+    "top_risks": [
+      "data.derived.drift_numeric: Обнаружен сдвиг распределений числовых признаков.",
+      "data.derived.drift_categorical: Обнаружен сдвиг распределений категориальных признаков.",
+      "model.quality.basic_metrics: Ключевая метрика модели вышла за заданные пороги.",
+      "model.quality.prediction_sanity: Обнаружены подозрительные свойства предсказаний модели.",
+      "unified.data_shift_impact: Сильный сдвиг распределений признаков сопровождается ухудшением качества/обобщающей способности модели."
+    ]
+  },
+  "metadata": {
+    "suite_type": "unified",
+    "config": {
+      "enable_heavy_checks": true,
+      "enable_link_rules": true,
+      "link_rules_config": {
+        "enable_severity_bumps": true,
+        "enable_append_messages": true,
+        "emit_unified_results": true,
+        "stop_on_first_match": false
+      },
+      "custom_link_rules": null,
+      "use_patched_results_in_all": true,
+      "random_state": 42,
+      "run_label": null,
+      "data_config": {
+        "enable_heavy_checks": true,
+        "max_rows": null,
+        "sample_size": null,
+        "random_state": 42,
+        "include_checks": null,
+        "exclude_checks": null,
+        "require_splits": true,
+        "numeric_method": "psi",
+        "categorical_method": "chi2",
+        "psi_warn": 0.05,
+        "psi_fail": 0.18
+      },
+      "model_config_profile": {
+        "enable_heavy_checks": true,
+        "max_rows": null,
+        "sample_size": null,
+        "random_state": 42,
+        "include_checks": null,
+        "exclude_checks": null,
+        "task": "classification",
+        "key_metric": "f1",
+        "enable_threshold_report": true,
+        "warn_if_below": 0.9,
+        "fail_if_below": 0.8,
+        "gap_warn": 0.03,
+        "gap_fail": 0.1,
+        "improvement_warn": 0.01,
+        "improvement_fail": 0.0
+      },
+      "run_data": true,
+      "run_model": true,
+      "allow_data_only_mode": true
+    },
+    "data_suite": "data.drift",
+    "model_suite": "model.basic",
+    "data_only_mode": false,
+    "summary_unified": {
+      "total_checks": 9,
+      "total_data_checks": 3,
+      "total_model_checks": 5,
+      "total_unified_checks": 1,
+      "ok_count": 4,
+      "warn_count": 3,
+      "fail_count": 2,
+      "severity_low_count": 4,
+      "severity_medium_count": 3,
+      "severity_high_count": 2,
+      "top_risks": [
+        "data.derived.drift_numeric: Обнаружен сдвиг распределений числовых признаков.",
+        "data.derived.drift_categorical: Обнаружен сдвиг распределений категориальных признаков.",
+        "model.quality.basic_metrics: Ключевая метрика модели вышла за заданные пороги.",
+        "model.quality.prediction_sanity: Обнаружены подозрительные свойства предсказаний модели.",
+        "unified.data_shift_impact: Сильный сдвиг распределений признаков сопровождается ухудшением качества/обобщающей способности модели."
+      ]
+    },
+    "rule_executions": [
+      {
+        "rule_id": "unified.rule.pipeline_or_feature_breakage",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.quality.prediction_sanity": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "has_nan_pred": false,
+              "has_inf_pred": false,
+              "n_used": 656,
+              "task_resolved": "classification",
+              "pred_unique_count": 2,
+              "dominant_class_share": 0.9878048780487805,
+              "proba_extreme_share": 0.2149390243902439
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.leakage_confirmed_by_multiple_signals",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.leakage_heuristics": {
+            "exists": false
+          },
+          "model.interpretability.top_features_sanity": {
+            "exists": false
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9081180691146805,
+              "metric_test": 0.8990968360857094,
+              "gap": 0.009021233028971065,
+              "n_train": 1216,
+              "n_test": 656
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.leakage_suspected_from_top_features",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.interpretability.top_features_sanity": {
+            "exists": false
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_leakage_signal",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.leakage_heuristics": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.interpretability.top_features_sanity": {
+            "exists": false
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9081180691146805,
+              "metric_test": 0.8990968360857094,
+              "gap": 0.009021233028971065,
+              "n_train": 1216,
+              "n_test": 656
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.leakage_heuristics",
+              "left_columns": [],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.generalization_risk_from_train_test_gap",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9081180691146805,
+              "metric_test": 0.8990968360857094,
+              "gap": 0.009021233028971065,
+              "n_train": 1216,
+              "n_test": 656
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.data_shift_impact",
+        "fired": true,
+        "reason": "Сам по себе дрейф важен, но диагностически наиболее ценен, когда он сопровождается ухудшением качества модели.",
+        "facts": {
+          "data.derived.drift_categorical": {
+            "exists": true,
+            "status": "FAIL",
+            "severity": "high",
+            "metrics": {
+              "drift_score_by_col": {
+                "region": 1.950092128684853e-19,
+                "segment": 0.8592017255695383,
+                "client_code": 1.0
+              },
+              "cols_over_warn": 1,
+              "cols_over_fail": 1
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": [
+              "region"
+            ]
+          },
+          "data.derived.drift_numeric": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "drift_score_by_col": {
+                "income_signal": 0.10754762254043876,
+                "income_signal_copy": 0.012970027627914688,
+                "credit_index": 0.0296070868365313,
+                "debt_ratio": 0.025827039004035407,
+                "age": 0.017188242969340517
+              },
+              "cols_over_warn": 1,
+              "cols_over_fail": 0,
+              "max_drift_score": 0.10754762254043876
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": [
+              "income_signal"
+            ]
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9081180691146805,
+              "metric_test": 0.8990968360857094,
+              "gap": 0.009021233028971065,
+              "n_train": 1216,
+              "n_test": 656
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": [
+          {
+            "action_type": "ADD_UNIFIED_RESULT",
+            "target_check_id": null,
+            "new_severity": null,
+            "bump_by_one_level": false,
+            "text": null,
+            "tags_to_add": [],
+            "unified_result": {
+              "check_id": "unified.data_shift_impact",
+              "check_name": "Влияние сдвига данных",
+              "status": "FAIL",
+              "severity": "high",
+              "metrics": {},
+              "evidence": {
+                "diagnostic_relation": {
+                  "relation_type": "data_issue_probably_explains_model_symptom",
+                  "model_symptom": "Слабое качество или плохое обобщение модели.",
+                  "likely_cause": "Сильный drift распределений признаков.",
+                  "confidence": "high",
+                  "data_check_ids": [
+                    "data.derived.drift_numeric",
+                    "data.derived.drift_categorical"
+                  ],
+                  "model_check_ids": [
+                    "model.quality.basic_metrics",
+                    "model.quality.train_vs_test_gap"
+                  ],
+                  "why": "Если распределения данных заметно изменились и модель одновременно деградирует, drift является сильной вероятной причиной.",
+                  "validation_steps": [
+                    "Сравнить качество на baseline/current выборках.",
+                    "Проверить drift по важным признакам.",
+                    "Переобучить или адаптировать модель и сравнить отчеты."
+                  ]
+                }
+              },
+              "message": "Сильный сдвиг распределений признаков сопровождается ухудшением качества/обобщающей способности модели.",
+              "recommendation": "Проверьте актуальность данных, стабильность пайплайна подготовки признаков и рассмотрите переобучение/адаптацию модели на новых данных.",
+              "tags": [
+                "unified",
+                "link_rule",
+                "drift"
+              ]
+            },
+            "reason": "Drift сопровождается деградацией модели"
+          }
+        ]
+      },
+      {
+        "rule_id": "unified.rule.training_instability_cv",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.robustness.cv_stability": {
+            "exists": false
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.training_instability_bootstrap",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.robustness.bootstrap_stability": {
+            "exists": false
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.low_signal_or_bad_label",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "model.quality.baseline_comparison": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_model": 0.8990968360857094,
+              "metric_baseline": 0.8805115364497568,
+              "improvement": 0.01858529963595268,
+              "metric_name": "f1"
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_missing_values",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.missing_values": {
+            "exists": false
+          },
+          "model.interpretability.error_slices": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.robustness.bootstrap_stability": {
+            "exists": false
+          },
+          "model.robustness.cv_stability": {
+            "exists": false
+          },
+          "model.robustness.subgroup_metrics": {
+            "exists": false
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.basic.missing_values",
+              "left_columns": [],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_type_issue",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.type_consistency": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.prediction_sanity": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "has_nan_pred": false,
+              "has_inf_pred": false,
+              "n_used": 656,
+              "task_resolved": "classification",
+              "pred_unique_count": 2,
+              "dominant_class_share": 0.9878048780487805,
+              "proba_extreme_share": 0.2149390243902439
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.basic.type_consistency",
+              "left_columns": [],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_format_issue",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.format_inconsistency": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.prediction_sanity": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "has_nan_pred": false,
+              "has_inf_pred": false,
+              "n_used": 656,
+              "task_resolved": "classification",
+              "pred_unique_count": 2,
+              "dominant_class_share": 0.9878048780487805,
+              "proba_extreme_share": 0.2149390243902439
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.basic.format_inconsistency",
+              "left_columns": [],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_high_cardinality",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.categorical_cardinality": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9081180691146805,
+              "metric_test": 0.8990968360857094,
+              "gap": 0.009021233028971065,
+              "n_train": 1216,
+              "n_test": 656
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.basic.categorical_cardinality",
+              "left_columns": [],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_zero_variance",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.descriptive_stats_sanity": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.prediction_sanity": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "has_nan_pred": false,
+              "has_inf_pred": false,
+              "n_used": 656,
+              "task_resolved": "classification",
+              "pred_unique_count": 2,
+              "dominant_class_share": 0.9878048780487805,
+              "proba_extreme_share": 0.2149390243902439
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.basic.descriptive_stats_sanity",
+              "left_columns": [],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_outliers",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.outliers_univariate": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.interpretability.residual_analysis": {
+            "exists": false
+          },
+          "model.robustness.bootstrap_stability": {
+            "exists": false
+          },
+          "model.robustness.cv_stability": {
+            "exists": false
+          },
+          "model.robustness.noise_sensitivity": {
+            "exists": false
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.outliers_univariate",
+              "left_columns": [],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.missing_values_impact_escalation",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.missing_values": {
+            "exists": false
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.robustness.cv_stability": {
+            "exists": false
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_correlation",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.correlation_pairs": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9081180691146805,
+              "metric_test": 0.8990968360857094,
+              "gap": 0.009021233028971065,
+              "n_train": 1216,
+              "n_test": 656
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.robustness.bootstrap_stability": {
+            "exists": false
+          },
+          "model.robustness.cv_stability": {
+            "exists": false
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.correlation_pairs",
+              "left_columns": [],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_vif",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.multicollinearity_vif": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9081180691146805,
+              "metric_test": 0.8990968360857094,
+              "gap": 0.009021233028971065,
+              "n_train": 1216,
+              "n_test": 656
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.robustness.bootstrap_stability": {
+            "exists": false
+          },
+          "model.robustness.cv_stability": {
+            "exists": false
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.multicollinearity_vif",
+              "left_columns": [],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_missingness_pattern",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.missingness_patterns": {
+            "exists": false
+          },
+          "model.interpretability.error_slices": {
+            "exists": false
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.robustness.bootstrap_stability": {
+            "exists": false
+          },
+          "model.robustness.cv_stability": {
+            "exists": false
+          },
+          "model.robustness.subgroup_metrics": {
+            "exists": false
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.missingness_patterns",
+              "left_columns": [],
+              "right_columns": [],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_numeric_drift",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.drift_numeric": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "drift_score_by_col": {
+                "income_signal": 0.10754762254043876,
+                "income_signal_copy": 0.012970027627914688,
+                "credit_index": 0.0296070868365313,
+                "debt_ratio": 0.025827039004035407,
+                "age": 0.017188242969340517
+              },
+              "cols_over_warn": 1,
+              "cols_over_fail": 0,
+              "max_drift_score": 0.10754762254043876
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": [
+              "income_signal"
+            ]
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9081180691146805,
+              "metric_test": 0.8990968360857094,
+              "gap": 0.009021233028971065,
+              "n_train": 1216,
+              "n_test": 656
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.drift_numeric",
+              "left_columns": [],
+              "right_columns": [
+                "income_signal"
+              ],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.important_feature_categorical_drift",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.drift_categorical": {
+            "exists": true,
+            "status": "FAIL",
+            "severity": "high",
+            "metrics": {
+              "drift_score_by_col": {
+                "region": 1.950092128684853e-19,
+                "segment": 0.8592017255695383,
+                "client_code": 1.0
+              },
+              "cols_over_warn": 1,
+              "cols_over_fail": 1
+            },
+            "tags": [
+              "data",
+              "derived"
+            ],
+            "columns": [
+              "region"
+            ]
+          },
+          "model.interpretability.permutation_importance": {
+            "exists": false
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.train_vs_test_gap": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_train": 0.9081180691146805,
+              "metric_test": 0.8990968360857094,
+              "gap": 0.009021233028971065,
+              "n_train": 1216,
+              "n_test": 656
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "column_intersections": [
+            {
+              "left_check_id": "model.interpretability.permutation_importance",
+              "right_check_id": "data.derived.drift_categorical",
+              "left_columns": [],
+              "right_columns": [
+                "region"
+              ],
+              "matched_columns": [],
+              "min_intersection": 1
+            }
+          ]
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.imbalance_metric_misleading",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.derived.target_imbalance": {
+            "exists": false
+          },
+          "model.quality.baseline_comparison": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "metric_model": 0.8990968360857094,
+              "metric_baseline": 0.8805115364497568,
+              "improvement": 0.01858529963595268,
+              "metric_name": "f1"
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.quality.threshold_report": {
+            "exists": true,
+            "status": "OK",
+            "severity": "low",
+            "metrics": {
+              "best_threshold": 0.4,
+              "best_metric_value": 0.9008468164613314,
+              "metric_by_threshold": {
+                "precision": [
+                  0.8991576233634185,
+                  0.8923536653571235,
+                  0.8845258582590628,
+                  0.9009441450389138,
+                  0.9131309281842819,
+                  0.9089318597896524,
+                  0.9283186954575968,
+                  0.9270247626140383,
+                  0.8449420917608567
+                ],
+                "recall": [
+                  0.8094512195121951,
+                  0.885670731707317,
+                  0.899390243902439,
+                  0.9222560975609756,
+                  0.9253048780487805,
+                  0.9237804878048781,
+                  0.9222560975609756,
+                  0.9207317073170732,
+                  0.9192073170731707
+                ],
+                "f1": [
+                  0.8438600495630626,
+                  0.8888781652528268,
+                  0.8911058108126091,
+                  0.9008468164613314,
+                  0.8990968360857094,
+                  0.8959632068365412,
+                  0.8877883409448111,
+                  0.8842037877188522,
+                  0.8805115364497568
+                ]
+              }
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          },
+          "model.robustness.calibration_check": {
+            "exists": false
+          },
+          "model.robustness.cv_stability": {
+            "exists": false
+          }
+        },
+        "actions": []
+      },
+      {
+        "rule_id": "unified.rule.duplicate_leak_risk",
+        "fired": false,
+        "reason": "Условие правила не выполнено.",
+        "facts": {
+          "data.basic.duplicate_keys": {
+            "exists": false
+          },
+          "data.basic.duplicate_rows": {
+            "exists": false
+          },
+          "model.quality.basic_metrics": {
+            "exists": true,
+            "status": "WARN",
+            "severity": "medium",
+            "metrics": {
+              "metrics_test": {
+                "accuracy": 0.9253048780487805,
+                "precision": 0.9131309281842819,
+                "recall": 0.9253048780487805,
+                "f1": 0.8990968360857094,
+                "roc_auc": 0.7892612409649864,
+                "log_loss": 0.23793825265188742
+              },
+              "n_test": 656,
+              "task_resolved": "classification",
+              "key_metric": "f1",
+              "key_metric_value": 0.8990968360857094
+            },
+            "tags": [
+              "model",
+              "quality"
+            ],
+            "columns": []
+          }
+        },
+        "actions": []
+      }
+    ]
+  }
+}

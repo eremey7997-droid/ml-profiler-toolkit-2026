@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML Profiler Report - model.extended</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f9fbfc;
+      --text: #1f2933;
+      --muted: #64748b;
+      --line: #d7dee8;
+      --ok: #12805c;
+      --ok-bg: #dff7ec;
+      --warn: #b26a00;
+      --warn-bg: #fff0c2;
+      --fail: #c73636;
+      --fail-bg: #ffe0e0;
+      --accent: #176b87;
+      --accent-soft: #dff3f8;
+      --ink: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff, #f7fbfc);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+    .hero p { max-width: 760px; margin-bottom: 0; color: var(--muted); }
+    .meta-box {
+      min-width: 260px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .meta-box div { display: flex; justify-content: space-between; gap: 16px; margin: 6px 0; }
+    .meta-box span:first-child { color: var(--muted); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .metric-card {
+      min-height: 96px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .metric-label { color: var(--muted); font-size: 13px; }
+    .metric-value { margin-top: 8px; color: var(--ink); font-size: 34px; font-weight: 800; }
+    .metric-ok { border-top: 4px solid var(--ok); }
+    .metric-warn { border-top: 4px solid var(--warn); }
+    .metric-fail, .metric-high { border-top: 4px solid var(--fail); }
+    .metric-neutral { border-top: 4px solid var(--accent); }
+
+    .panel {
+      margin-top: 18px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+    .section-head h2 { margin-bottom: 0; font-size: 22px; letter-spacing: 0; }
+    .section-subtitle { max-width: 620px; color: var(--muted); margin-bottom: 0; }
+
+    .risk-list {
+      margin: 0;
+      padding-left: 22px;
+    }
+    .risk-list li {
+      margin: 10px 0;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .risk-list li:last-child { border-bottom: 0; }
+    .risk-title { margin-left: 8px; font-weight: 700; }
+    .risk-message { display: block; margin-top: 4px; color: var(--muted); }
+
+    .relations-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .relation-card, .check-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-soft);
+    }
+    .relation-top, .check-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+    }
+    .relation-top h3, .check-top h3 { margin-bottom: 6px; font-size: 18px; letter-spacing: 0; }
+    .relation-top p, .message { color: var(--muted); margin-bottom: 10px; }
+    .relation-badges, .check-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: end;
+      min-width: 180px;
+    }
+    .relation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .relation-grid > div, .why-block, .steps-block, .source-checks {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .field-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .columns-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0;
+      color: var(--muted);
+    }
+    .source-checks {
+      display: grid;
+      gap: 6px;
+      margin: 12px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .steps-block ul { margin: 8px 0 0; padding-left: 20px; }
+    .recommendation {
+      margin: 12px 0 0;
+      padding: 12px;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent-soft);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .status-ok { color: var(--ok); background: var(--ok-bg); }
+    .status-warn { color: var(--warn); background: var(--warn-bg); }
+    .status-fail { color: var(--fail); background: var(--fail-bg); }
+    .confidence, .column-pill, .tag-pill { color: var(--accent); background: var(--accent-soft); }
+    .severity-low { color: var(--ok); background: var(--ok-bg); }
+    .severity-medium { color: var(--warn); background: var(--warn-bg); }
+    .severity-high { color: var(--fail); background: var(--fail-bg); }
+
+    .check-group { margin-top: 18px; }
+    .check-group > h3 {
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    .check-card { margin-bottom: 12px; }
+    .check-id {
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-family: Consolas, Menlo, monospace;
+      font-size: 12px;
+    }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    details {
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+    summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+    pre {
+      overflow: auto;
+      max-height: 320px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #111827;
+      color: #e5e7eb;
+      font-size: 12px;
+    }
+    .mini-table {
+      width: 100%;
+      margin: 10px 0;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .mini-table th, .mini-table td {
+      padding: 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .mini-table th { color: var(--muted); font-weight: 700; }
+    .empty { color: var(--muted); margin-bottom: 0; }
+
+    @media (max-width: 860px) {
+      .hero, .relation-grid { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .relation-top, .check-top, .section-head { flex-direction: column; }
+      .relation-badges, .check-badges { justify-content: start; min-width: 0; }
+    }
+    @media (max-width: 520px) {
+      .shell { padding: 16px 12px 32px; }
+      .hero, .panel { padding: 16px; }
+      h1 { font-size: 28px; }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+    </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">ML Profiler Toolkit</div>
+        <h1>Отчет профилирования</h1>
+        <p>
+          Сводка качества данных, поведения модели и диагностических связей между
+          data-проблемами и модельными симптомами.
+        </p>
+      </div>
+      <aside class="meta-box">
+        <div><span>Suite</span><b>model.extended</b></div>
+        <div><span>Версия</span><b>0.1.0</b></div>
+        <div><span>Создан</span><b>2026-05-24T14:41:44.564431+00:00</b></div>
+      </aside>
+    </header>
+
+    <section class="summary-grid">
+      
+        <article class="metric-card metric-neutral">
+          <div class="metric-label">Всего проверок</div>
+          <div class="metric-value">14</div>
+        </article>
+        
+        <article class="metric-card metric-ok">
+          <div class="metric-label">OK</div>
+          <div class="metric-value">10</div>
+        </article>
+        
+        <article class="metric-card metric-warn">
+          <div class="metric-label">WARN</div>
+          <div class="metric-value">4</div>
+        </article>
+        
+        <article class="metric-card metric-fail">
+          <div class="metric-label">FAIL</div>
+          <div class="metric-value">0</div>
+        </article>
+        
+        <article class="metric-card metric-high">
+          <div class="metric-label">Высокая критичность</div>
+          <div class="metric-value">0</div>
+        </article>
+        
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>Главные риски</h2></div>
+      <ol class="risk-list">
+            <li>
+              <span class="pill status-warn">WARN</span>
+              <span class="risk-title">Сравнение с baseline</span>
+              <span class="risk-message">Модель слабо превосходит простой baseline или не превосходит его.</span>
+            </li>
+            
+            <li>
+              <span class="pill status-warn">WARN</span>
+              <span class="risk-title">Базовые метрики модели</span>
+              <span class="risk-message">Ключевая метрика модели вышла за заданные пороги.</span>
+            </li>
+            
+            <li>
+              <span class="pill status-warn">WARN</span>
+              <span class="risk-title">Проверка предсказаний</span>
+              <span class="risk-message">Обнаружены подозрительные свойства предсказаний модели.</span>
+            </li>
+            
+            <li>
+              <span class="pill status-warn">WARN</span>
+              <span class="risk-title">Анализ остатков регрессии</span>
+              <span class="risk-message">Анализ остатков применим только к регрессионной задаче.</span>
+            </li>
+            </ol>
+    </section>
+
+    
+    
+    <section class="panel">
+      <div class="section-head"><h2>Результаты checks</h2><p class="section-subtitle">По умолчанию показаны WARN/FAIL. OK можно включить параметром include_ok=True.</p></div>
+      <div class="check-groups"><section class="check-group"><h3>Модель</h3>
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">model.quality.baseline_comparison</div>
+          <h3>Сравнение с baseline</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-warn">WARN</span>
+          <span class="pill severity-medium">severity: средняя</span>
+        </div>
+      </div>
+      <p class="message">Модель слабо превосходит простой baseline или не превосходит его.</p>
+      <p class="recommendation">Проверьте информативность признаков, постановку задачи и baseline. Если data-checks не находят явной причины, попробуйте другой класс модели, feature engineering и подбор гиперпараметров.</p>
+      <div class="tags"><span class="pill tag-pill">model</span><span class="pill tag-pill">quality</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>metric_model</td><td>0.8991</td></tr><tr><td>metric_baseline</td><td>0.88051</td></tr><tr><td>improvement</td><td>0.018585</td></tr><tr><td>metric_name</td><td>f1</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;baseline_strategy&quot;: &quot;most_frequent&quot;,
+  &quot;task_resolved&quot;: &quot;classification&quot;,
+  &quot;direction&quot;: &quot;higher_is_better&quot;,
+  &quot;notes&quot;: []
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">model.quality.basic_metrics</div>
+          <h3>Базовые метрики модели</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-warn">WARN</span>
+          <span class="pill severity-medium">severity: средняя</span>
+        </div>
+      </div>
+      <p class="message">Ключевая метрика модели вышла за заданные пороги.</p>
+      <p class="recommendation">Проверьте выбранную метрику, baseline, признаки и разбиение данных. Если data-checks не объясняют слабое качество, проверьте класс модели, регуляризацию и подбор гиперпараметров.</p>
+      <div class="tags"><span class="pill tag-pill">model</span><span class="pill tag-pill">quality</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>metrics_test.accuracy</td><td>0.9253</td></tr><tr><td>metrics_test.precision</td><td>0.91313</td></tr><tr><td>metrics_test.recall</td><td>0.9253</td></tr><tr><td>metrics_test.f1</td><td>0.8991</td></tr><tr><td>metrics_test.roc_auc</td><td>0.78926</td></tr><tr><td>metrics_test.log_loss</td><td>0.23794</td></tr><tr><td>n_test</td><td>656</td></tr><tr><td>task_resolved</td><td>classification</td></tr><tr><td>key_metric</td><td>f1</td></tr><tr><td>key_metric_value</td><td>0.8991</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;notes&quot;: []
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">model.quality.prediction_sanity</div>
+          <h3>Проверка предсказаний</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-warn">WARN</span>
+          <span class="pill severity-medium">severity: средняя</span>
+        </div>
+      </div>
+      <p class="message">Обнаружены подозрительные свойства предсказаний модели.</p>
+      <p class="recommendation">Проверьте пайплайн признаков, соответствие схемы train/test, обучение модели, кодирование классов и распределение предсказаний.</p>
+      <div class="tags"><span class="pill tag-pill">model</span><span class="pill tag-pill">quality</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>has_nan_pred</td><td>False</td></tr><tr><td>has_inf_pred</td><td>False</td></tr><tr><td>n_used</td><td>656</td></tr><tr><td>task_resolved</td><td>classification</td></tr><tr><td>pred_unique_count</td><td>2</td></tr><tr><td>dominant_class_share</td><td>0.9878</td></tr><tr><td>proba_extreme_share</td><td>0.21494</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;examples_problematic&quot;: [],
+  &quot;notes&quot;: []
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">model.interpretability.residual_analysis</div>
+          <h3>Анализ остатков регрессии</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-warn">WARN</span>
+          <span class="pill severity-low">severity: низкая</span>
+        </div>
+      </div>
+      <p class="message">Анализ остатков применим только к регрессионной задаче.</p>
+      
+      <div class="tags"><span class="pill tag-pill">model</span><span class="pill tag-pill">interpretability</span></div>
+      
+    </article>
+    </section></div>
+    </section>
+    
+    
+    <section class="panel metadata-panel">
+      <div class="section-head"><h2>Метаданные</h2></div>
+      <pre>{
+  &quot;suite_type&quot;: &quot;model&quot;,
+  &quot;config&quot;: {
+    &quot;enable_heavy_checks&quot;: true,
+    &quot;max_rows&quot;: null,
+    &quot;sample_size&quot;: 900,
+    &quot;random_state&quot;: 42,
+    &quot;include_checks&quot;: null,
+    &quot;exclude_checks&quot;: null,
+    &quot;task&quot;: &quot;classification&quot;,
+    &quot;key_metric&quot;: &quot;f1&quot;,
+    &quot;enable_threshold_report&quot;: true,
+    &quot;warn_if_below&quot;: 0.9,
+    &quot;fail_if_below&quot;: 0.8,
+    &quot;gap_warn&quot;: 0.03,
+    &quot;gap_fail&quot;: 0.1,
+    &quot;improvement_warn&quot;: 0.03,
+    &quot;improvement_fail&quot;: 0.005,
+    &quot;enable_calibration&quot;: true,
+    &quot;enable_noise_sensitivity&quot;: true,
+    &quot;cv_folds&quot;: 4,
+    &quot;cv_warn_std&quot;: 0.02,
+    &quot;cv_fail_std&quot;: 0.06,
+    &quot;bootstrap_runs&quot;: 6,
+    &quot;bootstrap_warn_std&quot;: 0.02,
+    &quot;bootstrap_fail_std&quot;: 0.06,
+    &quot;perm_importance_top_n&quot;: 12,
+    &quot;perm_repeats&quot;: 2,
+    &quot;subgroup_columns&quot;: [
+      &quot;region&quot;
+    ],
+    &quot;slice_columns&quot;: [
+      &quot;region&quot;
+    ]
+  }
+}</pre>
+    </section>
+    
+  </main>
+</body>
+</html>

@@ -1,0 +1,969 @@
+{
+  "schema_version": "0.1.0",
+  "suite_name": "data.advanced",
+  "suite_version": "0.1.0",
+  "created_at": "2026-05-24T14:41:41.431274+00:00",
+  "results": [
+    {
+      "check_id": "data.basic.schema_overview",
+      "check_name": "Обзор схемы данных",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "n_rows": 1872,
+        "n_cols": 8,
+        "dtypes_count": {
+          "float64": 5,
+          "str": 3
+        }
+      },
+      "evidence": {
+        "columns": [
+          "income_signal",
+          "income_signal_copy",
+          "credit_index",
+          "debt_ratio",
+          "age",
+          "region",
+          "segment",
+          "client_code"
+        ],
+        "dtypes_by_col": {
+          "income_signal": "float64",
+          "income_signal_copy": "float64",
+          "credit_index": "float64",
+          "debt_ratio": "float64",
+          "age": "float64",
+          "region": "str",
+          "segment": "str",
+          "client_code": "str"
+        },
+        "columns_truncated": false
+      },
+      "message": "Схема данных успешно собрана.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.missing_values",
+      "check_name": "Пропущенные значения",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "missing_share_overall": 0.011952457264957264,
+        "missing_share_by_col": {
+          "income_signal": 0.09561965811965811,
+          "income_signal_copy": 0.0,
+          "credit_index": 0.0,
+          "debt_ratio": 0.0,
+          "age": 0.0,
+          "region": 0.0,
+          "segment": 0.0,
+          "client_code": 0.0
+        },
+        "cols_over_warn": 1,
+        "cols_over_fail": 0
+      },
+      "evidence": {
+        "top_missing_cols": [
+          {
+            "name": "income_signal",
+            "missing_share": 0.09561965811965811,
+            "missing_count": 179
+          }
+        ],
+        "sentinels_used": [
+          "-",
+          "n/a",
+          "na",
+          "none",
+          "null"
+        ],
+        "treat_empty_as_missing": true
+      },
+      "message": "Обнаружены колонки с заметной долей пропусков.",
+      "recommendation": "Проверьте причины пропусков и выберите стратегию обработки до обучения модели.",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.duplicate_rows",
+      "check_name": "Дубликаты строк",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "duplicate_rows_count": 38,
+        "duplicate_rows_share": 0.0202991452991453
+      },
+      "evidence": {
+        "subset": null,
+        "example_duplicate_indices": [
+          151,
+          330,
+          334,
+          350,
+          471,
+          491,
+          496,
+          522,
+          608,
+          691,
+          751,
+          825,
+          853,
+          866,
+          877,
+          888,
+          915,
+          952,
+          1038,
+          1057
+        ],
+        "keep": "first"
+      },
+      "message": "Обнаружены повторяющиеся строки.",
+      "recommendation": "Проверьте источник дублей и удалите лишние повторы до обучения модели.",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.duplicate_keys",
+      "check_name": "Дубликаты ключей",
+      "status": "FAIL",
+      "severity": "high",
+      "metrics": {
+        "duplicate_key_rows_count": 144,
+        "duplicate_key_rows_share": 0.07692307692307693,
+        "duplicated_keys_count": 72
+      },
+      "evidence": {
+        "key_columns": [
+          "client_code"
+        ],
+        "top_duplicated_keys": [
+          {
+            "key": {
+              "client_code": "C00017"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00019"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00057"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00060"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00063"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00089"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00096"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00120"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00199"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00206"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00209"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00246"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00270"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00279"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00280"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00288"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00301"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00335"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00375"
+            },
+            "count": 2
+          },
+          {
+            "key": {
+              "client_code": "C00388"
+            },
+            "count": 2
+          }
+        ]
+      },
+      "message": "Обнаружены неуникальные значения ключа.",
+      "recommendation": "Проверьте ключевые колонки и исключите пересечения объектов между выборками.",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.type_consistency",
+      "check_name": "Согласованность типов",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "schema_mismatches_count": 0,
+        "coercion_fail_share_by_col": {},
+        "columns_with_issues_count": 0
+      },
+      "evidence": {
+        "columns_with_issues": [],
+        "examples_bad_values_by_col": {},
+        "schema_mismatches": {},
+        "expected_schema": null
+      },
+      "message": "Проблем согласованности типов не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.format_inconsistency",
+      "check_name": "Неоднородность форматов",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "dirty_share_by_col": {
+          "region": 0.0,
+          "segment": 0.14957264957264957,
+          "client_code": 0.0
+        },
+        "patterns_count_by_col": {
+          "region": 0,
+          "segment": 3,
+          "client_code": 0
+        },
+        "columns_flagged_count": 1
+      },
+      "evidence": {
+        "top_inconsistent_cols": [
+          {
+            "name": "segment",
+            "dirty_share": 0.14957264957264957,
+            "patterns_count": 3
+          }
+        ],
+        "normalization_examples_by_col": {
+          "segment": [
+            {
+              "raw": " VIP",
+              "normalized": "VIP"
+            },
+            {
+              "raw": "STANDARD ",
+              "normalized": "STANDARD"
+            },
+            {
+              "raw": " gold ",
+              "normalized": "gold"
+            },
+            {
+              "raw": "vip ",
+              "normalized": "vip"
+            }
+          ]
+        },
+        "columns_checked": [
+          "region",
+          "segment",
+          "client_code"
+        ]
+      },
+      "message": "Обнаружены строковые значения, требующие нормализации.",
+      "recommendation": "Нормализуйте регистр, пробелы и варианты написания категориальных значений.",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.categorical_cardinality",
+      "check_name": "Кардинальность категорий",
+      "status": "FAIL",
+      "severity": "high",
+      "metrics": {
+        "unique_count_by_col": {
+          "region": 4,
+          "segment": 9,
+          "client_code": 1800
+        },
+        "unique_ratio_by_col": {
+          "region": 0.002136752136752137,
+          "segment": 0.004807692307692308,
+          "client_code": 0.9615384615384616
+        },
+        "non_missing_count_by_col": {
+          "region": 1872,
+          "segment": 1872,
+          "client_code": 1872
+        },
+        "suspicious_cols_count": 1
+      },
+      "evidence": {
+        "top_values_by_col": {
+          "region": [
+            {
+              "value": "north",
+              "share": 0.3194444444444444,
+              "count": 598
+            },
+            {
+              "value": "east",
+              "share": 0.28899572649572647,
+              "count": 541
+            },
+            {
+              "value": "south",
+              "share": 0.25587606837606836,
+              "count": 479
+            },
+            {
+              "value": "west",
+              "share": 0.13568376068376067,
+              "count": 254
+            }
+          ],
+          "segment": [
+            {
+              "value": "standard",
+              "share": 0.45085470085470086,
+              "count": 844
+            },
+            {
+              "value": "silver",
+              "share": 0.19925213675213677,
+              "count": 373
+            },
+            {
+              "value": "gold",
+              "share": 0.12126068376068376,
+              "count": 227
+            },
+            {
+              "value": "vip",
+              "share": 0.04807692307692308,
+              "count": 90
+            },
+            {
+              "value": " VIP",
+              "share": 0.041666666666666664,
+              "count": 78
+            },
+            {
+              "value": " gold ",
+              "share": 0.03685897435897436,
+              "count": 69
+            },
+            {
+              "value": "vip ",
+              "share": 0.03579059829059829,
+              "count": 67
+            },
+            {
+              "value": "STANDARD ",
+              "share": 0.035256410256410256,
+              "count": 66
+            },
+            {
+              "value": "Gold",
+              "share": 0.030982905982905984,
+              "count": 58
+            }
+          ],
+          "client_code": [
+            {
+              "value": "C01446",
+              "share": 0.0010683760683760685,
+              "count": 2
+            },
+            {
+              "value": "C00697",
+              "share": 0.0010683760683760685,
+              "count": 2
+            },
+            {
+              "value": "C01635",
+              "share": 0.0010683760683760685,
+              "count": 2
+            },
+            {
+              "value": "C00270",
+              "share": 0.0010683760683760685,
+              "count": 2
+            },
+            {
+              "value": "C01684",
+              "share": 0.0010683760683760685,
+              "count": 2
+            },
+            {
+              "value": "C00755",
+              "share": 0.0010683760683760685,
+              "count": 2
+            },
+            {
+              "value": "C00246",
+              "share": 0.0010683760683760685,
+              "count": 2
+            },
+            {
+              "value": "C00017",
+              "share": 0.0010683760683760685,
+              "count": 2
+            },
+            {
+              "value": "C00572",
+              "share": 0.0010683760683760685,
+              "count": 2
+            },
+            {
+              "value": "C00610",
+              "share": 0.0010683760683760685,
+              "count": 2
+            }
+          ]
+        },
+        "suspicious_cols": [
+          "client_code"
+        ]
+      },
+      "message": "Обнаружены категориальные признаки с высокой долей уникальных значений.",
+      "recommendation": "Проверьте, не являются ли эти признаки идентификаторами или слишком разреженными категориями.",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.descriptive_stats_sanity",
+      "check_name": "Базовая числовая статистика",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "zero_variance_cols_count": 0,
+        "zero_variance_cols_share": 0.0,
+        "numeric_cols_count": 5
+      },
+      "evidence": {
+        "stats_by_col": {
+          "income_signal": {
+            "min": -10.29384943256326,
+            "max": 10.189013549160245,
+            "mean": 0.0038030209190282314,
+            "std": 2.237666255911001,
+            "q05": -2.969592187022161,
+            "q50": 0.12202038177802277,
+            "q95": 2.7646034141351694
+          },
+          "income_signal_copy": {
+            "min": -4.927634926976067,
+            "max": 5.118887362544507,
+            "mean": -0.06604565903143342,
+            "std": 1.4181021561397062,
+            "q05": -2.4025687944918386,
+            "q50": -0.04833700751383857,
+            "q95": 2.1678431355865904
+          },
+          "credit_index": {
+            "min": -6.96519898584016,
+            "max": 4.9492806459543655,
+            "mean": -0.025728772014713207,
+            "std": 1.4198466345400693,
+            "q05": -2.293229252521609,
+            "q50": -0.06594437975872675,
+            "q95": 2.267696515542612
+          },
+          "debt_ratio": {
+            "min": -0.055257791544272794,
+            "max": 1.3046483276909075,
+            "mean": 0.5598120863811151,
+            "std": 0.18646532768894578,
+            "q05": 0.24568573054414178,
+            "q50": 0.5602087470896069,
+            "q95": 0.8526759916078089
+          },
+          "age": {
+            "min": 9.104066272235706,
+            "max": 118.0,
+            "mean": 44.799865050028906,
+            "std": 14.350979255257418,
+            "q05": 24.87864381392826,
+            "q50": 43.92392114184566,
+            "q95": 64.75444066047538
+          }
+        },
+        "zero_variance_cols": [],
+        "numeric_columns_truncated": false
+      },
+      "message": "Базовая числовая статистика собрана.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.basic.logical_inconsistency",
+      "check_name": "Логическая неконсистентность",
+      "status": "FAIL",
+      "severity": "high",
+      "metrics": {
+        "violations_count": 68,
+        "violations_share": 0.018162393162393164,
+        "violations_by_rule": {
+          "age_18_90": 65,
+          "debt_ratio_range": 3
+        }
+      },
+      "evidence": {
+        "rules": [
+          {
+            "column": "age",
+            "kind": "range",
+            "min_value": 18.0,
+            "max_value": 90.0,
+            "allowed_values": null,
+            "allow_nulls": true,
+            "name": "age_18_90"
+          },
+          {
+            "column": "debt_ratio",
+            "kind": "range",
+            "min_value": 0.0,
+            "max_value": 1.2,
+            "allowed_values": null,
+            "allow_nulls": true,
+            "name": "debt_ratio_range"
+          }
+        ],
+        "missing_rules": [],
+        "example_violations": [
+          {
+            "index": 11,
+            "rule": "age_18_90",
+            "column": "age",
+            "value": 12.0
+          },
+          {
+            "index": 16,
+            "rule": "age_18_90",
+            "column": "age",
+            "value": 12.0
+          },
+          {
+            "index": 163,
+            "rule": "age_18_90",
+            "column": "age",
+            "value": 12.0
+          },
+          {
+            "index": 244,
+            "rule": "age_18_90",
+            "column": "age",
+            "value": 10.685775837451885
+          },
+          {
+            "index": 258,
+            "rule": "age_18_90",
+            "column": "age",
+            "value": 15.115897527651505
+          },
+          {
+            "index": 267,
+            "rule": "age_18_90",
+            "column": "age",
+            "value": 118.0
+          },
+          {
+            "index": 317,
+            "rule": "age_18_90",
+            "column": "age",
+            "value": 9.104066272235706
+          },
+          {
+            "index": 324,
+            "rule": "age_18_90",
+            "column": "age",
+            "value": 15.77186149774441
+          },
+          {
+            "index": 345,
+            "rule": "age_18_90",
+            "column": "age",
+            "value": 12.0
+          },
+          {
+            "index": 365,
+            "rule": "age_18_90",
+            "column": "age",
+            "value": 118.0
+          }
+        ]
+      },
+      "message": "Обнаружены нарушения логических правил или некорректные правила.",
+      "recommendation": "Проверьте строки-нарушители и уточните доменные ограничения.",
+      "tags": [
+        "data",
+        "basic"
+      ]
+    },
+    {
+      "check_id": "data.derived.outliers_univariate",
+      "check_name": "Выбросы в числовых признаках",
+      "status": "FAIL",
+      "severity": "high",
+      "metrics": {
+        "outlier_share_by_col": {
+          "income_signal": 0.05670407560543414,
+          "income_signal_copy": 0.009081196581196582,
+          "credit_index": 0.007478632478632479,
+          "debt_ratio": 0.006944444444444444,
+          "age": 0.030982905982905984
+        },
+        "cols_over_warn": 2,
+        "cols_over_fail": 1
+      },
+      "evidence": {
+        "top_outlier_cols": [
+          {
+            "name": "income_signal",
+            "outlier_share": 0.05670407560543414,
+            "method": "iqr"
+          },
+          {
+            "name": "age",
+            "outlier_share": 0.030982905982905984,
+            "method": "iqr"
+          },
+          {
+            "name": "income_signal_copy",
+            "outlier_share": 0.009081196581196582,
+            "method": "iqr"
+          },
+          {
+            "name": "credit_index",
+            "outlier_share": 0.007478632478632479,
+            "method": "iqr"
+          },
+          {
+            "name": "debt_ratio",
+            "outlier_share": 0.006944444444444444,
+            "method": "iqr"
+          }
+        ],
+        "thresholds_used": {
+          "income_signal": {
+            "lower": -4.071876891291574,
+            "upper": 4.170033686526376
+          },
+          "income_signal_copy": {
+            "lower": -3.9368334354385466,
+            "upper": 3.8127063464256064
+          },
+          "credit_index": {
+            "lower": -3.905633328304243,
+            "upper": 3.838361961409059
+          },
+          "debt_ratio": {
+            "lower": 0.05891779910635997,
+            "upper": 1.0668172928708461
+          },
+          "age": {
+            "lower": 12.93194353859582,
+            "upper": 75.44392322207378
+          }
+        },
+        "method": "iqr"
+      },
+      "message": "Обнаружены признаки с заметной долей выбросов.",
+      "recommendation": "Проверьте природу выбросов и решите, являются ли они ошибками данных или редкими реальными наблюдениями.",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "data.derived.correlation_pairs",
+      "check_name": "Корреляции между признаками",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "strong_pairs_count_warn": 0,
+        "strong_pairs_count_fail": 0,
+        "max_abs_corr": 0.6117185401601389
+      },
+      "evidence": {
+        "top_pairs": [],
+        "method": "pearson"
+      },
+      "message": "Сильных корреляций между признаками не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "data.derived.missingness_patterns",
+      "check_name": "Паттерны пропусков",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "strong_missing_pairs_warn": 0,
+        "strong_missing_pairs_fail": 0,
+        "max_abs_missing_corr": 0.0
+      },
+      "evidence": {
+        "top_missing_pairs": []
+      },
+      "message": "Недостаточно колонок с пропусками для анализа паттернов.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "data.derived.multicollinearity_vif",
+      "check_name": "Мультиколлинеарность (VIF)",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "cols_over_warn": 0,
+        "cols_over_fail": 0,
+        "max_vif": 1.926902440907234
+      },
+      "evidence": {
+        "top_vif": [
+          {
+            "name": "income_signal_copy",
+            "vif": 1.926902440907234
+          },
+          {
+            "name": "income_signal",
+            "vif": 1.5113876120931946
+          },
+          {
+            "name": "credit_index",
+            "vif": 1.427425639000359
+          },
+          {
+            "name": "debt_ratio",
+            "vif": 1.0155415244528092
+          },
+          {
+            "name": "age",
+            "vif": 1.0128542945340564
+          }
+        ]
+      },
+      "message": "Критичной мультиколлинеарности по VIF не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "data.derived.target_imbalance",
+      "check_name": "Дисбаланс целевой переменной",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "task_resolved": "classification",
+        "classes_count": 2,
+        "min_class_share": 0.0811965811965812,
+        "max_min_ratio": 11.31578947368421
+      },
+      "evidence": {
+        "class_distribution": [
+          {
+            "class": 0,
+            "count": 1720,
+            "share": 0.9188034188034188
+          },
+          {
+            "class": 1,
+            "count": 152,
+            "share": 0.0811965811965812
+          }
+        ]
+      },
+      "message": "Обнаружен дисбаланс классов целевой переменной.",
+      "recommendation": "Используйте стратифицированные разбиения и метрики, устойчивые к дисбалансу.",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    },
+    {
+      "check_id": "data.derived.leakage_heuristics",
+      "check_name": "Эвристики утечки таргета",
+      "status": "FAIL",
+      "severity": "high",
+      "metrics": {
+        "suspicious_by_name_count": 0,
+        "suspicious_by_signal_count": 1
+      },
+      "evidence": {
+        "suspicious_by_name": [],
+        "suspicious_by_signal": [
+          {
+            "feature": "client_code",
+            "reason": "high_category_target_purity",
+            "score": 1.0
+          }
+        ]
+      },
+      "message": "Обнаружены признаки, похожие на возможную утечку таргета.",
+      "recommendation": "Проверьте подозрительные признаки, особенно служебные поля, идентификаторы и признаки, появляющиеся после события.",
+      "tags": [
+        "data",
+        "derived"
+      ]
+    }
+  ],
+  "summary": {
+    "total_checks": 15,
+    "ok_count": 6,
+    "warn_count": 4,
+    "fail_count": 5,
+    "severity_low_count": 6,
+    "severity_medium_count": 4,
+    "severity_high_count": 5,
+    "top_risks": [
+      "data.basic.missing_values: Обнаружены колонки с заметной долей пропусков.",
+      "data.basic.duplicate_rows: Обнаружены повторяющиеся строки.",
+      "data.basic.duplicate_keys: Обнаружены неуникальные значения ключа.",
+      "data.basic.format_inconsistency: Обнаружены строковые значения, требующие нормализации.",
+      "data.basic.categorical_cardinality: Обнаружены категориальные признаки с высокой долей уникальных значений.",
+      "data.basic.logical_inconsistency: Обнаружены нарушения логических правил или некорректные правила.",
+      "data.derived.outliers_univariate: Обнаружены признаки с заметной долей выбросов.",
+      "data.derived.target_imbalance: Обнаружен дисбаланс классов целевой переменной.",
+      "data.derived.leakage_heuristics: Обнаружены признаки, похожие на возможную утечку таргета."
+    ]
+  },
+  "metadata": {
+    "suite_type": "data",
+    "config": {
+      "enable_heavy_checks": true,
+      "max_rows": null,
+      "sample_size": null,
+      "random_state": 42,
+      "include_checks": null,
+      "exclude_checks": null,
+      "key_columns": [
+        "client_code"
+      ],
+      "rules": [
+        {
+          "column": "age",
+          "kind": "range",
+          "min_value": 18.0,
+          "max_value": 90.0,
+          "allowed_values": null,
+          "allow_nulls": true,
+          "name": "age_18_90"
+        },
+        {
+          "column": "debt_ratio",
+          "kind": "range",
+          "min_value": 0.0,
+          "max_value": 1.2,
+          "allowed_values": null,
+          "allow_nulls": true,
+          "name": "debt_ratio_range"
+        }
+      ],
+      "include_vif": true,
+      "require_target_checks": true,
+      "corr_warn": 0.75,
+      "corr_fail": 0.9,
+      "outliers_warn_share": 0.015,
+      "outliers_fail_share": 0.04
+    }
+  }
+}

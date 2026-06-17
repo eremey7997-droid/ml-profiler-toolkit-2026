@@ -1,0 +1,574 @@
+{
+  "schema_version": "0.1.0",
+  "suite_name": "model.extended",
+  "suite_version": "0.1.0",
+  "created_at": "2026-05-24T14:41:44.564431+00:00",
+  "results": [
+    {
+      "check_id": "model.quality.basic_metrics",
+      "check_name": "Базовые метрики модели",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "metrics_test": {
+          "accuracy": 0.9253048780487805,
+          "precision": 0.9131309281842819,
+          "recall": 0.9253048780487805,
+          "f1": 0.8990968360857094,
+          "roc_auc": 0.7892612409649864,
+          "log_loss": 0.23793825265188742
+        },
+        "n_test": 656,
+        "task_resolved": "classification",
+        "key_metric": "f1",
+        "key_metric_value": 0.8990968360857094
+      },
+      "evidence": {
+        "notes": []
+      },
+      "message": "Ключевая метрика модели вышла за заданные пороги.",
+      "recommendation": "Проверьте выбранную метрику, baseline, признаки и разбиение данных. Если data-checks не объясняют слабое качество, проверьте класс модели, регуляризацию и подбор гиперпараметров.",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.train_vs_test_gap",
+      "check_name": "Разрыв качества train/test",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "metric_train": 0.9081180691146805,
+        "metric_test": 0.8990968360857094,
+        "gap": 0.009021233028971065,
+        "n_train": 1216,
+        "n_test": 656
+      },
+      "evidence": {
+        "metric_name": "f1",
+        "direction": "higher_is_better",
+        "task_resolved": "classification",
+        "notes": []
+      },
+      "message": "Существенного разрыва между train и test не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.baseline_comparison",
+      "check_name": "Сравнение с baseline",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "metric_model": 0.8990968360857094,
+        "metric_baseline": 0.8805115364497568,
+        "improvement": 0.01858529963595268,
+        "metric_name": "f1"
+      },
+      "evidence": {
+        "baseline_strategy": "most_frequent",
+        "task_resolved": "classification",
+        "direction": "higher_is_better",
+        "notes": []
+      },
+      "message": "Модель слабо превосходит простой baseline или не превосходит его.",
+      "recommendation": "Проверьте информативность признаков, постановку задачи и baseline. Если data-checks не находят явной причины, попробуйте другой класс модели, feature engineering и подбор гиперпараметров.",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.prediction_sanity",
+      "check_name": "Проверка предсказаний",
+      "status": "WARN",
+      "severity": "medium",
+      "metrics": {
+        "has_nan_pred": false,
+        "has_inf_pred": false,
+        "n_used": 656,
+        "task_resolved": "classification",
+        "pred_unique_count": 2,
+        "dominant_class_share": 0.9878048780487805,
+        "proba_extreme_share": 0.2149390243902439
+      },
+      "evidence": {
+        "examples_problematic": [],
+        "notes": []
+      },
+      "message": "Обнаружены подозрительные свойства предсказаний модели.",
+      "recommendation": "Проверьте пайплайн признаков, соответствие схемы train/test, обучение модели, кодирование классов и распределение предсказаний.",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.quality.threshold_report",
+      "check_name": "Отчет по порогам классификации",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "best_threshold": 0.4,
+        "best_metric_value": 0.9008468164613314,
+        "metric_by_threshold": {
+          "precision": [
+            0.8991576233634185,
+            0.8923536653571235,
+            0.8845258582590628,
+            0.9009441450389138,
+            0.9131309281842819,
+            0.9089318597896524,
+            0.9283186954575968,
+            0.9270247626140383,
+            0.8449420917608567
+          ],
+          "recall": [
+            0.8094512195121951,
+            0.885670731707317,
+            0.899390243902439,
+            0.9222560975609756,
+            0.9253048780487805,
+            0.9237804878048781,
+            0.9222560975609756,
+            0.9207317073170732,
+            0.9192073170731707
+          ],
+          "f1": [
+            0.8438600495630626,
+            0.8888781652528268,
+            0.8911058108126091,
+            0.9008468164613314,
+            0.8990968360857094,
+            0.8959632068365412,
+            0.8877883409448111,
+            0.8842037877188522,
+            0.8805115364497568
+          ]
+        }
+      },
+      "evidence": {
+        "thresholds": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "notes": []
+      },
+      "message": "Пороговый анализ выполнен, критичных проблем не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "quality"
+      ]
+    },
+    {
+      "check_id": "model.robustness.cv_stability",
+      "check_name": "Стабильность на кросс-валидации",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "cv_mean": 0.9074032723589697,
+        "cv_std": 0.001956634084738013,
+        "cv_min": 0.9042055912484807,
+        "cv_max": 0.9095275028457874,
+        "cv_range": 0.005321911597306772,
+        "n_used": 1872,
+        "folds": 4
+      },
+      "evidence": {
+        "scores": [
+          0.9079399976708052,
+          0.9042055912484807,
+          0.9095275028457874,
+          0.9079399976708052
+        ],
+        "metric_name": "f1",
+        "task_resolved": "classification",
+        "notes": []
+      },
+      "message": "Метрика на фолдах стабильна.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "robustness"
+      ]
+    },
+    {
+      "check_id": "model.robustness.bootstrap_stability",
+      "check_name": "Стабильность на повторных разбиениях",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "mean": 0.9053138768540343,
+        "std": 0.008368209407727081,
+        "min": 0.8963996003996005,
+        "max": 0.9230596126798659,
+        "range": 0.026660012280265377,
+        "n_runs": 6
+      },
+      "evidence": {
+        "scores": [
+          0.8963996003996005,
+          0.9011267605633803,
+          0.9230596126798659,
+          0.9029882072920047,
+          0.9044349881796689,
+          0.9038740920096853
+        ],
+        "test_size": 0.2,
+        "metric_name": "f1",
+        "notes": []
+      },
+      "message": "Метрика на повторных разбиениях стабильна.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "robustness"
+      ]
+    },
+    {
+      "check_id": "model.robustness.noise_sensitivity",
+      "check_name": "Чувствительность к шуму",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "metric_original": 0.8990968360857094,
+        "metric_noisy": 0.8990968360857094,
+        "drop": 0.0,
+        "n_used": 656
+      },
+      "evidence": {
+        "noise_mode": "gaussian",
+        "noise_params": {
+          "noise_scale": 0.01,
+          "round_decimals": 2
+        },
+        "columns_used": [
+          "income_signal",
+          "income_signal_copy",
+          "credit_index",
+          "debt_ratio",
+          "age"
+        ],
+        "metric_name": "f1",
+        "notes": []
+      },
+      "message": "Модель устойчива к небольшому шуму в числовых признаках.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "robustness"
+      ]
+    },
+    {
+      "check_id": "model.robustness.calibration_check",
+      "check_name": "Калибровка вероятностей",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "n_bins": 10,
+        "n_used": 656,
+        "brier_score": 0.06547688421405679
+      },
+      "evidence": {
+        "notes": []
+      },
+      "message": "Критичных проблем калибровки вероятностей не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "robustness"
+      ]
+    },
+    {
+      "check_id": "model.robustness.subgroup_metrics",
+      "check_name": "Метрики по подгруппам",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "overall_metric": 0.8990968360857094,
+        "worst_group_metric": 0.8768115942028986,
+        "worst_group_size": 144,
+        "groups_evaluated": 4
+      },
+      "evidence": {
+        "worst_groups": [
+          {
+            "group_key": {
+              "region": "south"
+            },
+            "size": 144,
+            "metric": 0.8768115942028986
+          },
+          {
+            "group_key": {
+              "region": "north"
+            },
+            "size": 163,
+            "metric": 0.8773724515452364
+          },
+          {
+            "group_key": {
+              "region": "west"
+            },
+            "size": 71,
+            "metric": 0.8956512799424283
+          },
+          {
+            "group_key": {
+              "region": "east"
+            },
+            "size": 278,
+            "metric": 0.922312839018287
+          }
+        ],
+        "groupby_columns": [
+          "region"
+        ],
+        "metric_name": "f1",
+        "notes": []
+      },
+      "message": "Критично слабых подгрупп не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "robustness"
+      ]
+    },
+    {
+      "check_id": "model.interpretability.permutation_importance",
+      "check_name": "Важность признаков перестановкой",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "baseline_metric": 0.8990968360857094,
+        "importance_top_n": {
+          "debt_ratio": 0.019056181591681487,
+          "income_signal_copy": 0.01765297735391491,
+          "credit_index": 0.004741036731896686,
+          "income_signal": 0.004115547380263429,
+          "segment": 0.00152732013050777,
+          "age": 0.0,
+          "region": 0.0,
+          "client_code": 0.0
+        },
+        "max_importance": 0.019056181591681487,
+        "suspicious_in_top_count": 0,
+        "n_features_used": 8,
+        "n_rows_used": 656
+      },
+      "evidence": {
+        "top_features": [
+          {
+            "feature": "debt_ratio",
+            "importance": 0.019056181591681487
+          },
+          {
+            "feature": "income_signal_copy",
+            "importance": 0.01765297735391491
+          },
+          {
+            "feature": "credit_index",
+            "importance": 0.004741036731896686
+          },
+          {
+            "feature": "income_signal",
+            "importance": 0.004115547380263429
+          },
+          {
+            "feature": "segment",
+            "importance": 0.00152732013050777
+          },
+          {
+            "feature": "age",
+            "importance": 0.0
+          },
+          {
+            "feature": "region",
+            "importance": 0.0
+          },
+          {
+            "feature": "client_code",
+            "importance": 0.0
+          }
+        ],
+        "suspicious_in_top": [],
+        "metric_name": "f1",
+        "task_resolved": "classification",
+        "notes": []
+      },
+      "message": "Важность признаков рассчитана, критичных подозрений не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "interpretability"
+      ]
+    },
+    {
+      "check_id": "model.interpretability.top_features_sanity",
+      "check_name": "Проверка важных признаков",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "suspicious_in_top_count": 0,
+        "checked_top_n": 8
+      },
+      "evidence": {
+        "suspicious_in_top": [],
+        "source": "metadata",
+        "top_features": [
+          "debt_ratio",
+          "income_signal_copy",
+          "credit_index",
+          "income_signal",
+          "segment",
+          "age",
+          "region",
+          "client_code"
+        ]
+      },
+      "message": "Подозрительных признаков среди top_features не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "interpretability"
+      ]
+    },
+    {
+      "check_id": "model.interpretability.error_slices",
+      "check_name": "Срезы ошибок",
+      "status": "OK",
+      "severity": "low",
+      "metrics": {
+        "overall_metric": 0.8990968360857094,
+        "worst_slice_metric": 0.8768115942028986,
+        "worst_gap_from_overall": 0.02228524188281089,
+        "slices_evaluated": 4
+      },
+      "evidence": {
+        "worst_slices": [
+          {
+            "slice_key": {
+              "region": "south"
+            },
+            "size": 144,
+            "metric": 0.8768115942028986,
+            "gap_from_overall": 0.02228524188281089
+          },
+          {
+            "slice_key": {
+              "region": "north"
+            },
+            "size": 163,
+            "metric": 0.8773724515452364,
+            "gap_from_overall": 0.021724384540473096
+          },
+          {
+            "slice_key": {
+              "region": "west"
+            },
+            "size": 71,
+            "metric": 0.8956512799424283,
+            "gap_from_overall": 0.0034455561432811255
+          },
+          {
+            "slice_key": {
+              "region": "east"
+            },
+            "size": 278,
+            "metric": 0.922312839018287,
+            "gap_from_overall": 0.0
+          }
+        ],
+        "slice_columns": [
+          "region"
+        ],
+        "metric_name": "f1",
+        "task_resolved": "classification",
+        "notes": []
+      },
+      "message": "Срезов с заметно худшей метрикой не обнаружено.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "interpretability"
+      ]
+    },
+    {
+      "check_id": "model.interpretability.residual_analysis",
+      "check_name": "Анализ остатков регрессии",
+      "status": "WARN",
+      "severity": "low",
+      "metrics": {},
+      "evidence": {},
+      "message": "Анализ остатков применим только к регрессионной задаче.",
+      "recommendation": "",
+      "tags": [
+        "model",
+        "interpretability"
+      ]
+    }
+  ],
+  "summary": {
+    "total_checks": 14,
+    "ok_count": 10,
+    "warn_count": 4,
+    "fail_count": 0,
+    "severity_low_count": 11,
+    "severity_medium_count": 3,
+    "severity_high_count": 0,
+    "top_risks": [
+      "model.quality.basic_metrics: Ключевая метрика модели вышла за заданные пороги.",
+      "model.quality.baseline_comparison: Модель слабо превосходит простой baseline или не превосходит его.",
+      "model.quality.prediction_sanity: Обнаружены подозрительные свойства предсказаний модели.",
+      "model.interpretability.residual_analysis: Анализ остатков применим только к регрессионной задаче."
+    ]
+  },
+  "metadata": {
+    "suite_type": "model",
+    "config": {
+      "enable_heavy_checks": true,
+      "max_rows": null,
+      "sample_size": 900,
+      "random_state": 42,
+      "include_checks": null,
+      "exclude_checks": null,
+      "task": "classification",
+      "key_metric": "f1",
+      "enable_threshold_report": true,
+      "warn_if_below": 0.9,
+      "fail_if_below": 0.8,
+      "gap_warn": 0.03,
+      "gap_fail": 0.1,
+      "improvement_warn": 0.03,
+      "improvement_fail": 0.005,
+      "enable_calibration": true,
+      "enable_noise_sensitivity": true,
+      "cv_folds": 4,
+      "cv_warn_std": 0.02,
+      "cv_fail_std": 0.06,
+      "bootstrap_runs": 6,
+      "bootstrap_warn_std": 0.02,
+      "bootstrap_fail_std": 0.06,
+      "perm_importance_top_n": 12,
+      "perm_repeats": 2,
+      "subgroup_columns": [
+        "region"
+      ],
+      "slice_columns": [
+        "region"
+      ]
+    }
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "summary": {
+    "before_suite_name": "data.advanced",
+    "after_suite_name": "data.advanced",
+    "before_checks": 15,
+    "after_checks": 14,
+    "added_count": 0,
+    "removed_count": 1,
+    "changed_count": 12,
+    "unchanged_count": 2,
+    "status_changed_count": 8,
+    "severity_changed_count": 8,
+    "metric_changed_count": 12,
+    "improved_count": 7,
+    "regressed_count": 1
+  },
+  "changes": [
+    {
+      "check_id": "data.basic.categorical_cardinality",
+      "change_type": "changed",
+      "before_status": "FAIL",
+      "after_status": "OK",
+      "before_severity": "high",
+      "after_severity": "low",
+      "status_changed": true,
+      "severity_changed": true,
+      "metric_changes": [
+        {
+          "metric_key": "non_missing_count_by_col.client_code",
+          "before": 1872.0,
+          "after": null,
+          "delta": null,
+          "relative_delta": null
+        },
+        {
+          "metric_key": "non_missing_count_by_col.region",
+          "before": 1872.0,
+          "after": 1733.0,
+          "delta": -139.0,
+          "relative_delta": -0.07425213675213675
+        },
+        {
+          "metric_key": "non_missing_count_by_col.segment",
+          "before": 1872.0,
+          "after": 1733.0,
+          "delta": -139.0,
+          "relative_delta": -0.07425213675213675
+        },
+        {
+          "metric_key": "suspicious_cols_count",
+          "before": 1.0,
+          "after": 0.0,
+          "delta": -1.0,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "unique_count_by_col.client_code",
+          "before": 1800.0,
+          "after": null,
+          "delta": null,
+          "relative_delta": null
+        },
+        {
+          "metric_key": "unique_count_by_col.segment",
+          "before": 9.0,
+          "after": 4.0,
+          "delta": -5.0,
+          "relative_delta": -0.5555555555555556
+        },
+        {
+          "metric_key": "unique_ratio_by_col.client_code",
+          "before": 0.9615384615384616,
+          "after": null,
+          "delta": null,
+          "relative_delta": null
+        },
+        {
+          "metric_key": "unique_ratio_by_col.region",
+          "before": 0.002136752136752137,
+          "after": 0.002308136180034622,
+          "delta": 0.00017138404328248492,
+          "relative_delta": 0.08020773225620294
+        },
+        {
+          "metric_key": "unique_ratio_by_col.segment",
+          "before": 0.004807692307692308,
+          "after": 0.002308136180034622,
+          "delta": -0.002499556127657686,
+          "relative_delta": -0.5199076745527986
+        }
+      ],
+      "before_message": "Обнаружены категориальные признаки с высокой долей уникальных значений.",
+      "after_message": "Подозрительно высокой кардинальности категорий не обнаружено."
+    },
+    {
+      "check_id": "data.basic.descriptive_stats_sanity",
+      "change_type": "changed",
+      "before_status": "OK",
+      "after_status": "OK",
+      "before_severity": "low",
+      "after_severity": "low",
+      "status_changed": false,
+      "severity_changed": false,
+      "metric_changes": [
+        {
+          "metric_key": "numeric_cols_count",
+          "before": 5.0,
+          "after": 6.0,
+          "delta": 1.0,
+          "relative_delta": 0.2
+        }
+      ],
+      "before_message": "Базовая числовая статистика собрана.",
+      "after_message": "Базовая числовая статистика собрана."
+    },
+    {
+      "check_id": "data.basic.duplicate_keys",
+      "change_type": "removed",
+      "before_status": "FAIL",
+      "after_status": null,
+      "before_severity": "high",
+      "after_severity": null,
+      "status_changed": false,
+      "severity_changed": false,
+      "metric_changes": [],
+      "before_message": "Обнаружены неуникальные значения ключа.",
+      "after_message": ""
+    },
+    {
+      "check_id": "data.basic.duplicate_rows",
+      "change_type": "changed",
+      "before_status": "WARN",
+      "after_status": "OK",
+      "before_severity": "medium",
+      "after_severity": "low",
+      "status_changed": true,
+      "severity_changed": true,
+      "metric_changes": [
+        {
+          "metric_key": "duplicate_rows_count",
+          "before": 38.0,
+          "after": 0.0,
+          "delta": -38.0,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "duplicate_rows_share",
+          "before": 0.0202991452991453,
+          "after": 0.0,
+          "delta": -0.0202991452991453,
+          "relative_delta": -1.0
+        }
+      ],
+      "before_message": "Обнаружены повторяющиеся строки.",
+      "after_message": "Значимых дубликатов строк не обнаружено."
+    },
+    {
+      "check_id": "data.basic.format_inconsistency",
+      "change_type": "changed",
+      "before_status": "WARN",
+      "after_status": "OK",
+      "before_severity": "medium",
+      "after_severity": "low",
+      "status_changed": true,
+      "severity_changed": true,
+      "metric_changes": [
+        {
+          "metric_key": "columns_flagged_count",
+          "before": 1.0,
+          "after": 0.0,
+          "delta": -1.0,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "dirty_share_by_col.client_code",
+          "before": 0.0,
+          "after": null,
+          "delta": null,
+          "relative_delta": null
+        },
+        {
+          "metric_key": "dirty_share_by_col.segment",
+          "before": 0.14957264957264957,
+          "after": 0.0,
+          "delta": -0.14957264957264957,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "patterns_count_by_col.client_code",
+          "before": 0.0,
+          "after": null,
+          "delta": null,
+          "relative_delta": null
+        },
+        {
+          "metric_key": "patterns_count_by_col.segment",
+          "before": 3.0,
+          "after": 0.0,
+          "delta": -3.0,
+          "relative_delta": -1.0
+        }
+      ],
+      "before_message": "Обнаружены строковые значения, требующие нормализации.",
+      "after_message": "Заметной неоднородности строковых форматов не обнаружено."
+    },
+    {
+      "check_id": "data.basic.logical_inconsistency",
+      "change_type": "changed",
+      "before_status": "FAIL",
+      "after_status": "OK",
+      "before_severity": "high",
+      "after_severity": "low",
+      "status_changed": true,
+      "severity_changed": true,
+      "metric_changes": [
+        {
+          "metric_key": "violations_by_rule.age_18_90",
+          "before": 65.0,
+          "after": 0.0,
+          "delta": -65.0,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "violations_by_rule.debt_ratio_range",
+          "before": 3.0,
+          "after": 0.0,
+          "delta": -3.0,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "violations_count",
+          "before": 68.0,
+          "after": 0.0,
+          "delta": -68.0,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "violations_share",
+          "before": 0.018162393162393164,
+          "after": 0.0,
+          "delta": -0.018162393162393164,
+          "relative_delta": -1.0
+        }
+      ],
+      "before_message": "Обнаружены нарушения логических правил или некорректные правила.",
+      "after_message": "Нарушений логических правил не обнаружено."
+    },
+    {
+      "check_id": "data.basic.missing_values",
+      "change_type": "changed",
+      "before_status": "WARN",
+      "after_status": "OK",
+      "before_severity": "medium",
+      "after_severity": "low",
+      "status_changed": true,
+      "severity_changed": true,
+      "metric_changes": [
+        {
+          "metric_key": "cols_over_warn",
+          "before": 1.0,
+          "after": 0.0,
+          "delta": -1.0,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "missing_share_by_col.client_code",
+          "before": 0.0,
+          "after": null,
+          "delta": null,
+          "relative_delta": null
+        },
+        {
+          "metric_key": "missing_share_by_col.income_signal",
+          "before": 0.09561965811965811,
+          "after": 0.0,
+          "delta": -0.09561965811965811,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "missing_share_by_col.income_signal_missing",
+          "before": null,
+          "after": 0.0,
+          "delta": null,
+          "relative_delta": null
+        },
+        {
+          "metric_key": "missing_share_overall",
+          "before": 0.011952457264957264,
+          "after": 0.0,
+          "delta": -0.011952457264957264,
+          "relative_delta": -1.0
+        }
+      ],
+      "before_message": "Обнаружены колонки с заметной долей пропусков.",
+      "after_message": "Критичных пропусков не обнаружено."
+    },
+    {
+      "check_id": "data.basic.schema_overview",
+      "change_type": "changed",
+      "before_status": "OK",
+      "after_status": "OK",
+      "before_severity": "low",
+      "after_severity": "low",
+      "status_changed": false,
+      "severity_changed": false,
+      "metric_changes": [
+        {
+          "metric_key": "dtypes_count.int64",
+          "before": null,
+          "after": 1.0,
+          "delta": null,
+          "relative_delta": null
+        },
+        {
+          "metric_key": "dtypes_count.str",
+          "before": 3.0,
+          "after": 1.0,
+          "delta": -2.0,
+          "relative_delta": -0.6666666666666666
+        },
+        {
+          "metric_key": "dtypes_count.string",
+          "before": null,
+          "after": 1.0,
+          "delta": null,
+          "relative_delta": null
+        },
+        {
+          "metric_key": "n_rows",
+          "before": 1872.0,
+          "after": 1733.0,
+          "delta": -139.0,
+          "relative_delta": -0.07425213675213675
+        }
+      ],
+      "before_message": "Схема данных успешно собрана.",
+      "after_message": "Схема данных успешно собрана."
+    },
+    {
+      "check_id": "data.derived.correlation_pairs",
+      "change_type": "changed",
+      "before_status": "OK",
+      "after_status": "WARN",
+      "before_severity": "low",
+      "after_severity": "medium",
+      "status_changed": true,
+      "severity_changed": true,
+      "metric_changes": [
+        {
+          "metric_key": "max_abs_corr",
+          "before": 0.6117185401601389,
+          "after": 0.830063314494498,
+          "delta": 0.21834477433435906,
+          "relative_delta": 0.35693666286001335
+        },
+        {
+          "metric_key": "strong_pairs_count_warn",
+          "before": 0.0,
+          "after": 1.0,
+          "delta": 1.0,
+          "relative_delta": null
+        }
+      ],
+      "before_message": "Сильных корреляций между признаками не обнаружено.",
+      "after_message": "Обнаружены сильно коррелирующие числовые признаки."
+    },
+    {
+      "check_id": "data.derived.leakage_heuristics",
+      "change_type": "changed",
+      "before_status": "FAIL",
+      "after_status": "OK",
+      "before_severity": "high",
+      "after_severity": "low",
+      "status_changed": true,
+      "severity_changed": true,
+      "metric_changes": [
+        {
+          "metric_key": "suspicious_by_signal_count",
+          "before": 1.0,
+          "after": 0.0,
+          "delta": -1.0,
+          "relative_delta": -1.0
+        }
+      ],
+      "before_message": "Обнаружены признаки, похожие на возможную утечку таргета.",
+      "after_message": "Признаков возможной утечки таргета не обнаружено."
+    },
+    {
+      "check_id": "data.derived.multicollinearity_vif",
+      "change_type": "changed",
+      "before_status": "OK",
+      "after_status": "OK",
+      "before_severity": "low",
+      "after_severity": "low",
+      "status_changed": false,
+      "severity_changed": false,
+      "metric_changes": [
+        {
+          "metric_key": "max_vif",
+          "before": 1.926902440907234,
+          "after": 3.770431530443098,
+          "delta": 1.8435290895358643,
+          "relative_delta": 0.9567319291307165
+        }
+      ],
+      "before_message": "Критичной мультиколлинеарности по VIF не обнаружено.",
+      "after_message": "Критичной мультиколлинеарности по VIF не обнаружено."
+    },
+    {
+      "check_id": "data.derived.outliers_univariate",
+      "change_type": "changed",
+      "before_status": "FAIL",
+      "after_status": "OK",
+      "before_severity": "high",
+      "after_severity": "low",
+      "status_changed": true,
+      "severity_changed": true,
+      "metric_changes": [
+        {
+          "metric_key": "cols_over_fail",
+          "before": 1.0,
+          "after": 0.0,
+          "delta": -1.0,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "cols_over_warn",
+          "before": 2.0,
+          "after": 0.0,
+          "delta": -2.0,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "outlier_share_by_col.age",
+          "before": 0.030982905982905984,
+          "after": 0.0,
+          "delta": -0.030982905982905984,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "outlier_share_by_col.credit_index",
+          "before": 0.007478632478632479,
+          "after": 0.0075014425851125215,
+          "delta": 0.00002281010648004251,
+          "relative_delta": 0.003050037095045684
+        },
+        {
+          "metric_key": "outlier_share_by_col.debt_ratio",
+          "before": 0.006944444444444444,
+          "after": 0.005770340450086555,
+          "delta": -0.0011741039943578887,
+          "relative_delta": -0.16907097518753597
+        },
+        {
+          "metric_key": "outlier_share_by_col.income_signal",
+          "before": 0.05670407560543414,
+          "after": 0.0,
+          "delta": -0.05670407560543414,
+          "relative_delta": -1.0
+        },
+        {
+          "metric_key": "outlier_share_by_col.income_signal_copy",
+          "before": 0.009081196581196582,
+          "after": 0.009232544720138488,
+          "delta": 0.00015134813894190566,
+          "relative_delta": 0.01666610094701455
+        },
+        {
+          "metric_key": "outlier_share_by_col.income_signal_missing",
+          "before": null,
+          "after": 0.0,
+          "delta": null,
+          "relative_delta": null
+        }
+      ],
+      "before_message": "Обнаружены признаки с заметной долей выбросов.",
+      "after_message": "Значимых выбросов не обнаружено."
+    },
+    {
+      "check_id": "data.derived.target_imbalance",
+      "change_type": "changed",
+      "before_status": "WARN",
+      "after_status": "WARN",
+      "before_severity": "medium",
+      "after_severity": "medium",
+      "status_changed": false,
+      "severity_changed": false,
+      "metric_changes": [
+        {
+          "metric_key": "max_min_ratio",
+          "before": 11.31578947368421,
+          "after": 11.204225352112676,
+          "delta": -0.11156412157153461,
+          "relative_delta": -0.009859154929577478
+        },
+        {
+          "metric_key": "min_class_share",
+          "before": 0.0811965811965812,
+          "after": 0.08193883439122908,
+          "delta": 0.0007422531946478794,
+          "relative_delta": 0.009141434081452831
+        }
+      ],
+      "before_message": "Обнаружен дисбаланс классов целевой переменной.",
+      "after_message": "Обнаружен дисбаланс классов целевой переменной."
+    }
+  ]
+}

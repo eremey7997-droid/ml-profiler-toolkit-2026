@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ML Profiler Report - data.advanced</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #f9fbfc;
+      --text: #1f2933;
+      --muted: #64748b;
+      --line: #d7dee8;
+      --ok: #12805c;
+      --ok-bg: #dff7ec;
+      --warn: #b26a00;
+      --warn-bg: #fff0c2;
+      --fail: #c73636;
+      --fail-bg: #ffe0e0;
+      --accent: #176b87;
+      --accent-soft: #dff3f8;
+      --ink: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff, #f7fbfc);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+    .hero p { max-width: 760px; margin-bottom: 0; color: var(--muted); }
+    .meta-box {
+      min-width: 260px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .meta-box div { display: flex; justify-content: space-between; gap: 16px; margin: 6px 0; }
+    .meta-box span:first-child { color: var(--muted); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .metric-card {
+      min-height: 96px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .metric-label { color: var(--muted); font-size: 13px; }
+    .metric-value { margin-top: 8px; color: var(--ink); font-size: 34px; font-weight: 800; }
+    .metric-ok { border-top: 4px solid var(--ok); }
+    .metric-warn { border-top: 4px solid var(--warn); }
+    .metric-fail, .metric-high { border-top: 4px solid var(--fail); }
+    .metric-neutral { border-top: 4px solid var(--accent); }
+
+    .panel {
+      margin-top: 18px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+    .section-head h2 { margin-bottom: 0; font-size: 22px; letter-spacing: 0; }
+    .section-subtitle { max-width: 620px; color: var(--muted); margin-bottom: 0; }
+
+    .risk-list {
+      margin: 0;
+      padding-left: 22px;
+    }
+    .risk-list li {
+      margin: 10px 0;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .risk-list li:last-child { border-bottom: 0; }
+    .risk-title { margin-left: 8px; font-weight: 700; }
+    .risk-message { display: block; margin-top: 4px; color: var(--muted); }
+
+    .relations-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .relation-card, .check-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-soft);
+    }
+    .relation-top, .check-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+    }
+    .relation-top h3, .check-top h3 { margin-bottom: 6px; font-size: 18px; letter-spacing: 0; }
+    .relation-top p, .message { color: var(--muted); margin-bottom: 10px; }
+    .relation-badges, .check-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: end;
+      min-width: 180px;
+    }
+    .relation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .relation-grid > div, .why-block, .steps-block, .source-checks {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .field-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .columns-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0;
+      color: var(--muted);
+    }
+    .source-checks {
+      display: grid;
+      gap: 6px;
+      margin: 12px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .steps-block ul { margin: 8px 0 0; padding-left: 20px; }
+    .recommendation {
+      margin: 12px 0 0;
+      padding: 12px;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent-soft);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .status-ok { color: var(--ok); background: var(--ok-bg); }
+    .status-warn { color: var(--warn); background: var(--warn-bg); }
+    .status-fail { color: var(--fail); background: var(--fail-bg); }
+    .confidence, .column-pill, .tag-pill { color: var(--accent); background: var(--accent-soft); }
+    .severity-low { color: var(--ok); background: var(--ok-bg); }
+    .severity-medium { color: var(--warn); background: var(--warn-bg); }
+    .severity-high { color: var(--fail); background: var(--fail-bg); }
+
+    .check-group { margin-top: 18px; }
+    .check-group > h3 {
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    .check-card { margin-bottom: 12px; }
+    .check-id {
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-family: Consolas, Menlo, monospace;
+      font-size: 12px;
+    }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    details {
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+    summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+    pre {
+      overflow: auto;
+      max-height: 320px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #111827;
+      color: #e5e7eb;
+      font-size: 12px;
+    }
+    .mini-table {
+      width: 100%;
+      margin: 10px 0;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .mini-table th, .mini-table td {
+      padding: 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .mini-table th { color: var(--muted); font-weight: 700; }
+    .empty { color: var(--muted); margin-bottom: 0; }
+
+    @media (max-width: 860px) {
+      .hero, .relation-grid { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .relation-top, .check-top, .section-head { flex-direction: column; }
+      .relation-badges, .check-badges { justify-content: start; min-width: 0; }
+    }
+    @media (max-width: 520px) {
+      .shell { padding: 16px 12px 32px; }
+      .hero, .panel { padding: 16px; }
+      h1 { font-size: 28px; }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+    </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">ML Profiler Toolkit</div>
+        <h1>Отчет профилирования</h1>
+        <p>
+          Сводка качества данных, поведения модели и диагностических связей между
+          data-проблемами и модельными симптомами.
+        </p>
+      </div>
+      <aside class="meta-box">
+        <div><span>Suite</span><b>data.advanced</b></div>
+        <div><span>Версия</span><b>0.1.0</b></div>
+        <div><span>Создан</span><b>2026-05-24T16:22:46.910620+00:00</b></div>
+      </aside>
+    </header>
+
+    <section class="summary-grid">
+      
+        <article class="metric-card metric-neutral">
+          <div class="metric-label">Всего проверок</div>
+          <div class="metric-value">14</div>
+        </article>
+        
+        <article class="metric-card metric-ok">
+          <div class="metric-label">OK</div>
+          <div class="metric-value">12</div>
+        </article>
+        
+        <article class="metric-card metric-warn">
+          <div class="metric-label">WARN</div>
+          <div class="metric-value">2</div>
+        </article>
+        
+        <article class="metric-card metric-fail">
+          <div class="metric-label">FAIL</div>
+          <div class="metric-value">0</div>
+        </article>
+        
+        <article class="metric-card metric-high">
+          <div class="metric-label">Высокая критичность</div>
+          <div class="metric-value">0</div>
+        </article>
+        
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>Главные риски</h2></div>
+      <ol class="risk-list">
+            <li>
+              <span class="pill status-warn">WARN</span>
+              <span class="risk-title">Корреляции между признаками</span>
+              <span class="risk-message">Обнаружены сильно коррелирующие числовые признаки.</span>
+            </li>
+            
+            <li>
+              <span class="pill status-warn">WARN</span>
+              <span class="risk-title">Дисбаланс целевой переменной</span>
+              <span class="risk-message">Обнаружен дисбаланс классов целевой переменной.</span>
+            </li>
+            </ol>
+    </section>
+
+    
+    
+    <section class="panel">
+      <div class="section-head"><h2>Результаты checks</h2><p class="section-subtitle">По умолчанию показаны WARN/FAIL. OK можно включить параметром include_ok=True.</p></div>
+      <div class="check-groups"><section class="check-group"><h3>Данные</h3>
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">data.derived.correlation_pairs</div>
+          <h3>Корреляции между признаками</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-warn">WARN</span>
+          <span class="pill severity-medium">severity: средняя</span>
+        </div>
+      </div>
+      <p class="message">Обнаружены сильно коррелирующие числовые признаки.</p>
+      <p class="recommendation">Проверьте мультиколлинеарность и необходимость одновременного использования найденных признаков.</p>
+      <div class="tags"><span class="pill tag-pill">data</span><span class="pill tag-pill">derived</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>strong_pairs_count_warn</td><td>1</td></tr><tr><td>strong_pairs_count_fail</td><td>0</td></tr><tr><td>max_abs_corr</td><td>0.83006</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;top_pairs&quot;: [
+    {
+      &quot;col_a&quot;: &quot;income_signal&quot;,
+      &quot;col_b&quot;: &quot;income_signal_copy&quot;,
+      &quot;corr&quot;: 0.830063314494498
+    }
+  ],
+  &quot;method&quot;: &quot;pearson&quot;
+}</pre>
+        </details>
+        
+    </article>
+    
+    <article class="check-card">
+      <div class="check-top">
+        <div>
+          <div class="check-id">data.derived.target_imbalance</div>
+          <h3>Дисбаланс целевой переменной</h3>
+        </div>
+        <div class="check-badges">
+          <span class="pill status-warn">WARN</span>
+          <span class="pill severity-medium">severity: средняя</span>
+        </div>
+      </div>
+      <p class="message">Обнаружен дисбаланс классов целевой переменной.</p>
+      <p class="recommendation">Используйте стратифицированные разбиения и метрики, устойчивые к дисбалансу.</p>
+      <div class="tags"><span class="pill tag-pill">data</span><span class="pill tag-pill">derived</span></div>
+      
+        <details>
+          <summary>Метрики и evidence</summary>
+          
+    <table class="mini-table">
+      <thead><tr><th>Метрика</th><th>Значение</th></tr></thead>
+      <tbody><tr><td>task_resolved</td><td>classification</td></tr><tr><td>classes_count</td><td>2</td></tr><tr><td>min_class_share</td><td>0.081939</td></tr><tr><td>max_min_ratio</td><td>11.204</td></tr></tbody>
+    </table>
+    
+          <pre>{
+  &quot;class_distribution&quot;: [
+    {
+      &quot;class&quot;: 0,
+      &quot;count&quot;: 1591,
+      &quot;share&quot;: 0.9180611656087709
+    },
+    {
+      &quot;class&quot;: 1,
+      &quot;count&quot;: 142,
+      &quot;share&quot;: 0.08193883439122908
+    }
+  ]
+}</pre>
+        </details>
+        
+    </article>
+    </section></div>
+    </section>
+    
+    
+    <section class="panel metadata-panel">
+      <div class="section-head"><h2>Метаданные</h2></div>
+      <pre>{
+  &quot;suite_type&quot;: &quot;data&quot;,
+  &quot;config&quot;: {
+    &quot;enable_heavy_checks&quot;: true,
+    &quot;max_rows&quot;: null,
+    &quot;sample_size&quot;: null,
+    &quot;random_state&quot;: 42,
+    &quot;include_checks&quot;: null,
+    &quot;exclude_checks&quot;: null,
+    &quot;key_columns&quot;: null,
+    &quot;rules&quot;: [
+      {
+        &quot;column&quot;: &quot;age&quot;,
+        &quot;kind&quot;: &quot;range&quot;,
+        &quot;min_value&quot;: 18.0,
+        &quot;max_value&quot;: 90.0,
+        &quot;allowed_values&quot;: null,
+        &quot;allow_nulls&quot;: true,
+        &quot;name&quot;: &quot;age_18_90&quot;
+      },
+      {
+        &quot;column&quot;: &quot;debt_ratio&quot;,
+        &quot;kind&quot;: &quot;range&quot;,
+        &quot;min_value&quot;: 0.0,
+        &quot;max_value&quot;: 1.2,
+        &quot;allowed_values&quot;: null,
+        &quot;allow_nulls&quot;: true,
+        &quot;name&quot;: &quot;debt_ratio_range&quot;
+      }
+    ],
+    &quot;include_vif&quot;: true,
+    &quot;require_target_checks&quot;: true,
+    &quot;corr_warn&quot;: 0.75,
+    &quot;corr_fail&quot;: 0.9,
+    &quot;outliers_warn_share&quot;: 0.015,
+    &quot;outliers_fail_share&quot;: 0.04
+  }
+}</pre>
+    </section>
+    
+  </main>
+</body>
+</html>
